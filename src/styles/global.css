@@ -462,6 +462,70 @@
   transform: scaleX(var(--scroll-progress, 0));
 }
 
+/* Dedicated Short-Landscape Ergonomics (Phones rotated horizontally: 800×360, 844×390, 932×430) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-chamber {
+    padding-top: 74px !important;
+    padding-bottom: 24px !important;
+    min-height: auto !important;
+  }
+  .hero-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    gap: 1.5rem !important;
+  }
+  .hero-copy-col {
+    grid-column: span 7 / span 7 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .hero-media-col {
+    grid-column: span 5 / span 5 !important;
+    align-items: flex-end !important;
+  }
+  .hero-title {
+    font-size: clamp(1.75rem, 4vw, 2.35rem) !important;
+    margin-top: 0.5rem !important;
+  }
+  .hero-lead {
+    font-size: 0.875rem !important;
+    line-height: 1.45 !important;
+    margin-top: 0.5rem !important;
+  }
+  .hero-cta-desktop {
+    display: flex !important;
+    margin-top: 0.9rem !important;
+  }
+  .hero-cta-mobile {
+    display: none !important;
+  }
+  .hero-arch-wrap {
+    max-width: 230px !important;
+    margin-inline: 0 !important;
+  }
+  .hero-arch-aspect {
+    aspect-ratio: 4 / 3 !important;
+  }
+  .hero-caption {
+    display: none !important;
+  }
+  .mandala-stage-inner {
+    padding-top: 4.5rem !important;
+    padding-bottom: 3rem !important;
+  }
+  .mandala-ring-outer {
+    width: min(74vh, 270px) !important;
+    height: min(74vh, 270px) !important;
+  }
+  .mandala-ring-mid {
+    width: min(56vh, 204px) !important;
+    height: min(56vh, 204px) !important;
+  }
+  .mandala-ring-inner {
+    width: min(38vh, 138px) !important;
+    height: min(38vh, 138px) !important;
+  }
+}
+
 /* Reduced Motion — Hard Accessibility Guarantee */
 @media (prefers-reduced-motion: reduce) {
   html {

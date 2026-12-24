@@ -44,12 +44,12 @@ const stats = [
 <section
   id="introduction"
   aria-labelledby="intro-heading"
-  class="relative w-full overflow-x-clip bg-[#F3E8D4] py-16 sm:py-20 lg:py-28 border-y border-[#C6A15B]/25"
+  class="relative w-full overflow-x-clip bg-[#F3E8D4] py-14 sm:py-18 lg:py-26 border-y border-[#C6A15B]/25"
 >
-  <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
-    <OrnamentDivider tone="light" className="mb-12 lg:mb-16" />
+  <div class="mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] px-4 sm:px-6 lg:px-10 xl:px-12">
+    <OrnamentDivider tone="light" className="mb-10 lg:mb-16" />
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-14 xl:gap-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-14 xl:gap-16">
       <!-- Framed Editorial Still Life with Curtain Reveal + Subtle Depth Parallax -->
       <div class="reveal-slide-left lg:col-span-5 min-w-0 order-2 lg:order-1">
         <div
@@ -58,7 +58,7 @@ const stats = [
         >
           <div class="bezel-outer">
             <div class="bezel-inner overflow-hidden rounded-[17px]">
-              <div class="reveal-curtain aspect-[4/3] w-full overflow-hidden bg-[#E3D3B7]/50">
+              <div class="reveal-curtain aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] w-full overflow-hidden bg-[#E3D3B7]/50">
                 {
                   craftImg && (
                     <Image
@@ -141,9 +141,9 @@ const stats = [
       </div>
     </div>
 
-    <!-- Animated Factual Catalogue Overview Counters (Scroll-Triggered) -->
+    <!-- Animated Factual Catalogue Overview Counters (Compact 2×2 Mobile/Tablet, 4-Col Desktop) -->
     <dl
-      class="mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-5 border-t border-[#C6A15B]/35 pt-10"
+      class="mt-10 sm:mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 border-t border-[#C6A15B]/35 pt-8 sm:pt-10"
       aria-label="Catalogue overview counts"
     >
       {

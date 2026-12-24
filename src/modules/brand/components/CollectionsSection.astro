@@ -19,8 +19,8 @@ const { collections, isPreviewMode } = Astro.props;
       aria-labelledby="collections-heading"
       class="relative w-full bg-[#F3E8D4] py-16 sm:py-20 lg:py-28 border-t border-[#C6A15B]/25"
     >
-      <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
-        <div class="reveal-chamber flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-10 lg:mb-14">
+      <div class="mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] px-4 sm:px-6 lg:px-10 xl:px-12">
+        <div class="reveal-chamber flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-9 lg:mb-14">
           <div class="max-w-[60ch]">
             <SectionEyebrow label="Curated Pavilions" tone="cream" />
             <h2
@@ -41,9 +41,10 @@ const { collections, isPreviewMode } = Astro.props;
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 lg:pb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 lg:pb-8">
           {collections.map((col, idx) => {
             const img = getMediaAsset(col.assetKey);
+            const flipTablet = idx % 2 === 1;
             return (
               <a
                 href="#mithai"
@@ -53,14 +54,18 @@ const { collections, isPreviewMode } = Astro.props;
                   idx % 2 === 1 ? "lg:translate-y-7" : ""
                 }`}
               >
-                <div class="bezel-inner grid grid-cols-1 sm:grid-cols-12 h-full overflow-hidden rounded-[17px]">
-                  <div class="reveal-curtain sm:col-span-5 relative aspect-[4/3] sm:aspect-auto sm:min-h-[210px] overflow-hidden bg-[#E3D3B7]/50">
+                <div class="bezel-inner grid grid-cols-1 sm:grid-cols-12 lg:grid-cols-1 xl:grid-cols-12 h-full overflow-hidden rounded-[17px]">
+                  <div
+                    class={`reveal-curtain sm:col-span-5 lg:col-span-1 xl:col-span-5 relative aspect-[16/9] sm:aspect-[4/3] lg:aspect-[16/9] xl:aspect-auto xl:min-h-[210px] overflow-hidden bg-[#E3D3B7]/50 ${
+                      flipTablet ? "sm:order-2 lg:order-1" : ""
+                    }`}
+                  >
                     {img && (
                       <Image
                         src={img}
                         alt={`Illustrative collection preview image for ${col.title}`}
                         widths={[360, 600]}
-                        sizes="(max-width: 639px) 92vw, (max-width: 1023px) 220px, 260px"
+                        sizes="(max-width: 639px) 92vw, (max-width: 1023px) 42vw, (max-width: 1279px) 46vw, 260px"
                         format="webp"
                         quality={80}
                         loading="lazy"
@@ -70,7 +75,11 @@ const { collections, isPreviewMode } = Astro.props;
                     )}
                   </div>
 
-                  <div class="sm:col-span-7 flex flex-col justify-between p-5 sm:p-6 min-w-0">
+                  <div
+                    class={`sm:col-span-7 lg:col-span-1 xl:col-span-7 flex flex-col justify-between p-5 sm:p-6 min-w-0 ${
+                      flipTablet ? "sm:order-1 lg:order-2" : ""
+                    }`}
+                  >
                     <div>
                       <div class="flex items-center justify-between gap-2">
                         <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#74551A]">

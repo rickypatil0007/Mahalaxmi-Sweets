@@ -16,7 +16,7 @@ const heroImg = getMediaAsset("hero-mithai");
 
 <section
   aria-labelledby="hero-heading"
-  class="relative w-full overflow-x-clip bg-[#FBF5E9] pt-[88px] pb-14 sm:pt-[100px] sm:pb-16 lg:pt-[112px] lg:pb-16 min-h-[min(100dvh,920px)] flex items-center"
+  class="hero-chamber relative w-full overflow-x-clip bg-[#FBF5E9] pt-[78px] pb-10 sm:pt-[94px] sm:pb-14 md:pt-[106px] md:pb-16 lg:pt-[112px] lg:pb-16 lg:min-h-[min(94dvh,880px)] 2xl:min-h-[min(88dvh,920px)] flex items-center"
 >
   <!-- Ultra-Subtle Warm Radial Ambience (Layered Parallax) -->
   <div
@@ -39,15 +39,28 @@ const heroImg = getMediaAsset("hero-mithai");
     />
   </div>
 
+  <!-- Wide-Screen Opposite Jaali Pilaster (Balances 1920px+ Ultrawide Margins) -->
   <div
-    class="relative z-[1] mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12"
+    class="hidden 2xl:block pointer-events-none absolute bottom-0 right-0 h-[520px] w-[240px]"
+    aria-hidden="true"
+  >
+    <JaaliBackdrop
+      tone="light"
+      opacityClass="opacity-[0.04]"
+      patternId="jaali-hero-right"
+      className="h-full w-full"
+    />
+  </div>
+
+  <div
+    class="relative z-[1] mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] px-4 sm:px-6 lg:px-10 xl:px-12"
   >
     <div
-      class="grid grid-cols-1 md:grid-cols-12 items-center gap-9 md:gap-8 lg:gap-12 xl:gap-16"
+      class="hero-grid grid grid-cols-1 md:grid-cols-12 items-center gap-6 sm:gap-8 lg:gap-12 xl:gap-16"
     >
       <!-- Mobile/Desktop Content Column -->
       <div
-        class="md:col-span-7 flex flex-col items-center text-center md:items-start md:text-left min-w-0 order-1"
+        class="hero-copy-col md:col-span-7 flex flex-col items-center text-center md:items-start md:text-left min-w-0 order-1"
       >
         <div class="hero-stagger-1">
           <SectionEyebrow
@@ -68,7 +81,7 @@ const heroImg = getMediaAsset("hero-mithai");
 
         <h1
           id="hero-heading"
-          class="hero-stagger-2 mt-5 lg:mt-6 font-display text-[clamp(2.55rem,5.9vw,5.1rem)] font-normal leading-[1.03] tracking-[-0.025em] text-[#3C1019] pb-1"
+          class="hero-stagger-2 hero-title mt-3.5 sm:mt-5 lg:mt-6 font-display text-[clamp(2.15rem,8.4vw,2.75rem)] sm:text-[clamp(2.75rem,5.4vw,3.85rem)] lg:text-[clamp(3.35rem,5.2vw,5.25rem)] font-normal leading-[1.03] tracking-[-0.025em] text-[#3C1019] pb-1"
         >
           The Art of{" "}
           <span class="italic text-[#641B25]">Traditional</span>{" "}
@@ -76,14 +89,14 @@ const heroImg = getMediaAsset("hero-mithai");
         </h1>
 
         <p
-          class="hero-stagger-3 mt-4 lg:mt-6 max-w-[46ch] text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.68] text-[#5E4A43]"
+          class="hero-stagger-3 hero-lead mt-3 sm:mt-4 lg:mt-6 max-w-[46ch] text-[clamp(0.92rem,3.6vw,1rem)] sm:text-[1rem] lg:text-[1.125rem] leading-[1.58] sm:leading-[1.68] text-[#5E4A43]"
         >
           Welcome to the digital showcase of {business.name} — explore mithai craftsmanship, flavours, textures, and direct shop inquiry details in a calm, royal setting.
         </p>
 
-        <!-- Primary & Secondary CTAs (Hidden below mobile arch? Placed comfortably inline on desktop/tablet) -->
+        <!-- Primary & Secondary CTAs (Tablet/Desktop/Landscape) -->
         <div
-          class="hero-stagger-4 mt-7 lg:mt-9 hidden md:flex flex-wrap items-center gap-3.5"
+          class="hero-stagger-4 hero-cta-desktop mt-6 lg:mt-9 hidden md:flex flex-wrap items-center gap-3.5"
         >
           <a
             href="#mithai"
@@ -143,22 +156,22 @@ const heroImg = getMediaAsset("hero-mithai");
         </div>
       </div>
 
-      <!-- Arched Royal Mithai Visual Column (Layered Depth Scroll) -->
+      <!-- Arched Royal Mithai Visual Column (Aspect-Ratio-Aware Sculpting) -->
       <div
-        class="md:col-span-5 flex flex-col items-center md:items-end min-w-0 order-2"
+        class="hero-media-col md:col-span-5 flex flex-col items-center md:items-end min-w-0 order-2"
       >
         <div
           data-hero-arch
-          class="w-full max-w-[288px] sm:max-w-[325px] md:max-w-[340px] lg:max-w-[378px] xl:max-w-[404px] mx-auto md:mx-0 will-change-transform"
+          class="hero-arch-wrap w-full max-w-[238px] min-[390px]:max-w-[264px] min-[430px]:max-w-[288px] sm:max-w-[310px] md:max-w-[316px] lg:max-w-[378px] xl:max-w-[416px] 2xl:max-w-[460px] mx-auto md:mx-0 will-change-transform"
         >
-          <ArchFrame>
+          <ArchFrame aspectClass="hero-arch-aspect aspect-[1/1] sm:aspect-[4/4.6] md:aspect-[3/4]">
             {
               heroImg && (
                 <Image
                   src={heroImg}
                   alt="Illustrative editorial photograph of assorted Indian sweets on a hand-hammered antique brass thali resting on sunlit travertine stone with carved jaali shadows"
                   widths={[480, 720, 960]}
-                  sizes="(max-width: 639px) 330px, (max-width: 1023px) 350px, 430px"
+                  sizes="(max-width: 639px) 288px, (max-width: 1023px) 320px, 460px"
                   format="webp"
                   quality={84}
                   loading="eager"
@@ -172,22 +185,22 @@ const heroImg = getMediaAsset("hero-mithai");
         </div>
 
         <p
-          class="mt-5 text-center md:text-right text-[11px] tracking-[0.06em] text-[#5E4A43] max-w-[36ch]"
+          class="hero-caption mt-3.5 sm:mt-4 text-center md:text-right text-[10.5px] sm:text-[11px] leading-[1.45] tracking-[0.05em] text-[#5E4A43] max-w-[36ch]"
         >
           Illustrative editorial imagery — official shop photography pending owner confirmation.
         </p>
 
-        <!-- Separately Art-Directed Mobile CTA Pair (Right Under Jewel Arch) -->
+        <!-- Separately Art-Directed Mobile CTA Pair (Fits Cleanly Above the Fold on 360×800 & 390×844!) -->
         <div
-          class="hero-stagger-4 mt-6 flex md:hidden w-full max-w-[360px] flex-col gap-3"
+          class="hero-stagger-4 hero-cta-mobile mt-4 flex md:hidden w-full max-w-[360px] flex-col gap-2.5"
         >
           <a
             href="#mithai"
-            class="press-tactile action-pill-primary inline-flex min-h-[50px] w-full items-center justify-center gap-3 rounded-full bg-[#641B25] pl-6 pr-2.5 py-2 text-[14px] font-medium tracking-[0.04em] text-[#FFFFFF] hover:bg-[#3C1019]"
+            class="press-tactile action-pill-primary inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#641B25] pl-6 pr-2.5 py-2 text-[13.5px] font-medium tracking-[0.04em] text-[#FFFFFF] hover:bg-[#3C1019]"
           >
             <span>Explore Our Collection</span>
             <span
-              class="action-pill-icon flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]/16"
+              class="action-pill-icon flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF]/16"
               aria-hidden="true"
             >
               <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none">
@@ -201,14 +214,37 @@ const heroImg = getMediaAsset("hero-mithai");
               </svg>
             </span>
           </a>
-          <a
-            href="#contact"
-            class="press-tactile inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#641B25]/35 bg-[#FBF5E9] px-6 py-2 text-[14px] font-medium tracking-[0.04em] text-[#641B25]"
-          >
-            Contact Shop
-          </a>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a
+              href="#farsan"
+              class="press-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#174C42]/35 bg-[#F3E8D4]/75 px-3 py-2 text-[13px] font-medium text-[#174C42]"
+            >
+              Farsan Menu
+            </a>
+            <a
+              href="#contact"
+              class="press-tactile inline-flex min-h-[44px] w-full items-center justify-center rounded-full border border-[#641B25]/35 bg-[#FBF5E9] px-3 py-2 text-[13px] font-medium text-[#641B25]"
+            >
+              Contact Shop
+            </a>
+          </div>
         </div>
       </div>
+    </div>
+
+    <!-- Tablet-Portrait Architectural Anchor Strip (Prevents Empty Cream Void on 768×1024!) -->
+    <div
+      class="hero-stagger-4 mt-10 pt-6 border-t border-[#C6A15B]/30 hidden md:flex lg:hidden items-center justify-between gap-4 text-[11.5px] uppercase tracking-[0.16em] text-[#5E4A43]"
+    >
+      <span>Mithai &amp; Traditional Farsan</span>
+      <span class="h-1.5 w-1.5 rotate-45 bg-[#C6A15B]" aria-hidden="true"></span>
+      <a href="#farsan" class="text-[#174C42] font-semibold hover:underline underline-offset-4">
+        Explore Savouries
+      </a>
+      <span class="h-1.5 w-1.5 rotate-45 bg-[#C6A15B]" aria-hidden="true"></span>
+      <a href="#introduction" class="text-[#805F1E] hover:text-[#641B25]">
+        Scroll to Explore &darr;
+      </a>
     </div>
   </div>
 </section>

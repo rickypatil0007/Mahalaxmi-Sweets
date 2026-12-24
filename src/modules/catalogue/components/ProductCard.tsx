@@ -27,6 +27,8 @@ export function ProductCard({ product, index, onQuickView }: ProductCardProps) {
     ? getAvailabilityLabel(product.availability.status)
     : "Preview · Pending Verification";
 
+  const isCompactMobile = index > 0;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 26, scale: 0.96 }}
@@ -49,9 +51,23 @@ export function ProductCard({ product, index, onQuickView }: ProductCardProps) {
         {/* Specular Gold Foil Sheen (Fine Pointer Hover Only) */}
         <div ref={sheenRef} className="tilt-sheen" aria-hidden="true" />
 
-        <div className="bezel-inner relative z-[1] flex flex-col h-full overflow-hidden min-w-0">
-          {/* Card Photograph (Locked 4:3 Ratio — Zero CLS) */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-[16px] bg-[#F3E8D4]">
+        <div
+          className={cn(
+            "bezel-inner relative z-[1] h-full overflow-hidden min-w-0",
+            isCompactMobile
+              ? "flex flex-col min-[360px]:grid min-[360px]:grid-cols-12 sm:flex sm:flex-col"
+              : "flex flex-col",
+          )}
+        >
+          {/* Card Photograph (Panoramic Featured Mobile / Horizontal Ticket Mobile / 4:3 Tablet & Desktop) */}
+          <div
+            className={cn(
+              "relative overflow-hidden bg-[#F3E8D4]",
+              isCompactMobile
+                ? "aspect-[4/3] w-full rounded-t-[16px] min-[360px]:col-span-5 min-[360px]:aspect-auto min-[360px]:h-full min-[360px]:min-h-[158px] min-[360px]:rounded-l-[16px] min-[360px]:rounded-tr-none sm:col-span-1 sm:aspect-[4/3] sm:min-h-0 sm:rounded-t-[16px] sm:rounded-bl-none"
+                : "aspect-[16/10] sm:aspect-[4/3] w-full rounded-t-[16px]",
+            )}
+          >
             {product.imageSrc ? (
               <img
                 src={product.imageSrc}
@@ -72,11 +88,19 @@ export function ProductCard({ product, index, onQuickView }: ProductCardProps) {
             )}
 
             <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#290910]/45 to-transparent"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#290910]/45 to-transparent",
+                isCompactMobile && "min-[360px]:hidden sm:block",
+              )}
               aria-hidden="true"
             />
 
-            <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
+            <div
+              className={cn(
+                "absolute top-3 left-3 right-3 flex items-start justify-between gap-2",
+                isCompactMobile && "min-[360px]:hidden sm:flex",
+              )}
+            >
               <span
                 className={cn(
                   "inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium tracking-[0.04em] backdrop-blur-sm border",
@@ -91,14 +115,28 @@ export function ProductCard({ product, index, onQuickView }: ProductCardProps) {
           </div>
 
           {/* Card Copy Body */}
-          <div className="flex flex-1 flex-col p-5 min-w-0">
+          <div
+            className={cn(
+              "flex flex-1 flex-col min-w-0",
+              isCompactMobile
+                ? "p-5 min-[360px]:col-span-7 min-[360px]:p-3.5 sm:p-5"
+                : "p-4 sm:p-5",
+            )}
+          >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#805F1E] truncate">
+              <span className="text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#805F1E] truncate">
                 {product.categoryName}
               </span>
             </div>
 
-            <h3 className="mt-1.5 font-display text-[clamp(1.42rem,1.8vw,1.65rem)] font-semibold leading-[1.18] tracking-[-0.01em] text-[#3C1019]">
+            <h3
+              className={cn(
+                "mt-1 font-display font-semibold leading-[1.16] tracking-[-0.01em] text-[#3C1019]",
+                isCompactMobile
+                  ? "text-[1.42rem] min-[360px]:text-[1.2rem] sm:text-[clamp(1.42rem,1.8vw,1.65rem)]"
+                  : "text-[clamp(1.42rem,1.8vw,1.65rem)]",
+              )}
+            >
               <a
                 href={`/sweets/${product.slug}/`}
                 className="hover:text-[#641B25] transition-colors rounded-sm"
@@ -108,44 +146,74 @@ export function ProductCard({ product, index, onQuickView }: ProductCardProps) {
             </h3>
 
             {product.nameDevanagari && (
-              <p lang="hi" className="font-devanagari mt-0.5 text-[15px] text-[#74551A]">
+              <p
+                lang="hi"
+                className={cn(
+                  "font-devanagari mt-0.5 text-[#74551A]",
+                  isCompactMobile
+                    ? "text-[15px] min-[360px]:text-[13.5px] sm:text-[15px]"
+                    : "text-[15px]",
+                )}
+              >
                 {product.nameDevanagari}
               </p>
             )}
 
-            <p className="mt-2.5 text-[15px] leading-[1.6] text-[#5E4A43] line-clamp-2">
+            <p
+              className={cn(
+                "mt-2 text-[14.5px] sm:text-[15px] leading-[1.55] sm:leading-[1.6] text-[#5E4A43] line-clamp-2",
+                isCompactMobile && "min-[360px]:hidden sm:block",
+              )}
+            >
               {product.shortDescription}
             </p>
 
             {/* Compact Sensory Tags */}
             <ul
-              className="mt-4 flex flex-wrap gap-2"
+              className={cn(
+                "flex flex-wrap gap-1.5 sm:gap-2",
+                isCompactMobile ? "mt-3 min-[360px]:mt-2 sm:mt-4" : "mt-3.5 sm:mt-4",
+              )}
               aria-label="Taste and texture notes"
             >
-              <li className="inline-flex items-center rounded-full border border-[#E3D3B7] bg-[#F3E8D4]/75 px-3 py-1 text-[12px] font-medium text-[#30231F]">
+              <li className="inline-flex items-center rounded-full border border-[#E3D3B7] bg-[#F3E8D4]/75 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-[12px] font-medium text-[#30231F]">
                 {product.tasteProfile.tags[0]}
               </li>
-              <li className="inline-flex items-center rounded-full border border-[#E3D3B7] bg-[#FBF5E9] px-3 py-1 text-[12px] font-medium text-[#5E4A43]">
+              <li
+                className={cn(
+                  "inline-flex items-center rounded-full border border-[#E3D3B7] bg-[#FBF5E9] px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-[12px] font-medium text-[#5E4A43]",
+                  isCompactMobile && "min-[360px]:hidden sm:inline-flex",
+                )}
+              >
                 {product.texture.primary}
               </li>
             </ul>
 
             {/* Bottom Hairline Price & Action Bar */}
-            <div className="mt-auto pt-5">
-              <div className="border-t border-[#E3D3B7]/90 pt-4 flex flex-col gap-3">
+            <div className={cn("mt-auto", isCompactMobile ? "pt-4 min-[360px]:pt-3 sm:pt-5" : "pt-4 sm:pt-5")}>
+              <div className="border-t border-[#E3D3B7]/90 pt-3 sm:pt-4 flex flex-col gap-2.5 sm:gap-3">
                 <div className="flex items-baseline justify-between gap-2 min-w-0">
-                  <span className="text-[12px] uppercase tracking-[0.12em] text-[#5E4A43] shrink-0">
+                  <span className="text-[11px] sm:text-[12px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#5E4A43] shrink-0">
                     {defaultVariant?.unitLabel ?? "Unit TBD"}
                   </span>
                   <span
                     className={cn(
                       "tabular-nums text-right truncate",
                       defaultVariant?.amount !== null && defaultVariant?.amount !== undefined
-                        ? "text-[17px] font-semibold text-[#641B25]"
-                        : "text-[13px] font-medium text-[#74551A]",
+                        ? "text-[16px] sm:text-[17px] font-semibold text-[#641B25]"
+                        : "text-[11.5px] sm:text-[13px] font-medium text-[#74551A]",
                     )}
                   >
-                    {priceText}
+                    {defaultVariant?.amount !== null && defaultVariant?.amount !== undefined ? (
+                      priceText
+                    ) : isCompactMobile ? (
+                      <>
+                        <span className="min-[360px]:hidden sm:inline">{priceText}</span>
+                        <span className="hidden min-[360px]:inline sm:hidden">Pending rate</span>
+                      </>
+                    ) : (
+                      priceText
+                    )}
                   </span>
                 </div>
 
@@ -153,11 +221,20 @@ export function ProductCard({ product, index, onQuickView }: ProductCardProps) {
                   <button
                     type="button"
                     onClick={(e) => onQuickView(product, e.currentTarget)}
-                    className="press-tactile action-pill-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full bg-[#641B25] px-4 py-2 text-[13px] font-medium tracking-[0.04em] text-[#FFFFFF] hover:bg-[#3C1019] cursor-pointer"
+                    className="press-tactile action-pill-shimmer inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#641B25] px-3 sm:px-4 py-2 text-[12.5px] sm:text-[13px] font-medium tracking-[0.03em] sm:tracking-[0.04em] text-[#FFFFFF] hover:bg-[#3C1019] cursor-pointer whitespace-nowrap"
                     aria-label={`Quick view details for ${product.name}`}
                   >
-                    <EyeIcon size={16} weight="light" aria-hidden="true" />
-                    <span>View Details</span>
+                    <EyeIcon size={15} weight="light" aria-hidden="true" className="shrink-0" />
+                    <span>
+                      {isCompactMobile ? (
+                        <>
+                          <span className="min-[360px]:hidden sm:inline">View Details</span>
+                          <span className="hidden min-[360px]:inline sm:hidden">View</span>
+                        </>
+                      ) : (
+                        "View Details"
+                      )}
+                    </span>
                   </button>
                   <a
                     href={`/sweets/${product.slug}/`}

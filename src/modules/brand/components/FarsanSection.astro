@@ -98,11 +98,11 @@ const { items, isPreviewMode } = Astro.props;
     </svg>
   </div>
 
-  <div class="relative z-[1] mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
+  <div class="relative z-[1] mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] px-4 sm:px-6 lg:px-10 xl:px-12">
     <!-- Section Heading -->
     <div
       data-farsan-head
-      class="mx-auto max-w-[68ch] text-center mb-10 lg:mb-14 will-change-transform"
+      class="mx-auto max-w-[68ch] text-center mb-8 sm:mb-10 lg:mb-14 will-change-transform"
     >
       <SectionEyebrow
         label="Savouries & Gujarati Classics"
@@ -131,21 +131,32 @@ const { items, isPreviewMode } = Astro.props;
       }
     </div>
 
-    <!-- Farsan Editorial Grid (Staggered Bidirectional Scrub Pop-Out) -->
+    <!-- Mobile Swipe Hint (Hidden on Tablet/Desktop) -->
+    <div class="mb-3 flex sm:hidden items-center justify-between text-[11.5px] font-medium uppercase tracking-[0.14em] text-[#174C42]">
+      <span>Swipe to explore savouries</span>
+      <span aria-hidden="true">&rarr;</span>
+    </div>
+
+    <!-- Farsan Editorial Grid (Horizontal Snap-Peek Rail on Mobile, 2×2 Cinema Tablet, Staggered 4-Col Desktop) -->
     <div
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7"
+      class="chip-rail flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 lg:gap-7"
       data-farsan-grid
     >
       {
-        items.map((item) => {
+        items.map((item, idx) => {
           const img = getMediaAsset(item.assetKey);
           return (
-            <div data-farsan-card class="h-full min-w-0">
+            <div
+              data-farsan-card
+              class={`w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink h-auto min-w-0 ${
+                idx % 2 === 1 ? "lg:mt-8" : ""
+              }`}
+            >
               <article
                 class="bezel-outer mithai-card-hover flex flex-col h-full min-w-0"
               >
                 <div class="bezel-inner flex flex-col h-full overflow-hidden rounded-[17px]">
-                  <div class="relative aspect-[4/3] w-full overflow-hidden rounded-t-[16px] bg-[#F3E8D4]">
+                  <div class="relative aspect-[16/10] sm:aspect-[16/10] lg:aspect-[4/3] w-full overflow-hidden rounded-t-[16px] bg-[#F3E8D4]">
                     {img ? (
                       <div data-farsan-photo class="h-full w-full">
                         <Image

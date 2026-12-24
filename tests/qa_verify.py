@@ -67,6 +67,7 @@ PRIORITY_SHOTS = {
     "vp_1024x768",
     "vp_1366x768_priority",
     "vp_1920x1080_priority",
+    "land_844x390",
 }
 
 
@@ -246,8 +247,17 @@ def main() -> int:
 
                 if tag == "vp_1024x768":
                     page.screenshot(path=str(SCREENSHOT_DIR / "header_1024.png"), full_page=False)
-                elif tag in {"vp_390x844_priority", "vp_1366x768_priority"}:
+                elif tag in {
+                    "vp_360x800_priority",
+                    "vp_390x844_priority",
+                    "vp_768x1024_priority",
+                    "vp_1366x768_priority",
+                    "vp_1920x1080_priority",
+                    "land_844x390",
+                }:
                     page.screenshot(path=str(SCREENSHOT_DIR / f"{tag}_hero.png"), full_page=False)
+                    if tag in {"vp_390x844_priority", "vp_768x1024_priority"}:
+                        page.screenshot(path=str(SCREENSHOT_DIR / f"{tag}_full.png"), full_page=True)
 
                 ctx.close()
 

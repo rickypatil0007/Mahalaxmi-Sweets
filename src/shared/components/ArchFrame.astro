@@ -2,9 +2,14 @@
 interface Props {
   className?: string;
   accent?: boolean;
+  aspectClass?: string;
 }
 
-const { className = "", accent = true } = Astro.props;
+const {
+  className = "",
+  accent = true,
+  aspectClass = "aspect-[4/4.2] sm:aspect-[3/4]",
+} = Astro.props;
 ---
 
 <div class={`relative ${className}`}>
@@ -23,7 +28,7 @@ const { className = "", accent = true } = Astro.props;
   }
   <!-- Inner Arch Mask Frame -->
   <div
-    class="relative overflow-hidden rounded-t-[999px] rounded-b-[1.15rem] border border-[#C6A15B]/55 bg-[#F3E8D4] shadow-[0_28px_64px_-24px_rgba(60,16,25,0.28)] aspect-[3/4] w-full"
+    class={`relative overflow-hidden rounded-t-[999px] rounded-b-[1.15rem] border border-[#C6A15B]/55 bg-[#F3E8D4] shadow-[0_28px_64px_-24px_rgba(60,16,25,0.28)] ${aspectClass} w-full`}
   >
     <slot />
     <!-- Subtle inner metallic lip highlight -->

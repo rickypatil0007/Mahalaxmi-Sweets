@@ -60,8 +60,8 @@ const elements = [
     </div>
   </div>
 
-  <div class="relative z-[1] mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-14 xl:gap-16">
+  <div class="relative z-[1] mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] px-4 sm:px-6 lg:px-10 xl:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 sm:gap-10 lg:gap-14 xl:gap-16">
       <!-- Scrolling Narrative Column -->
       <div class="lg:col-span-6 min-w-0">
         <div class="reveal-slide-left">
@@ -73,22 +73,22 @@ const elements = [
 
           <h2
             id="story-heading"
-            class="mt-4 font-display text-[clamp(2.1rem,4.3vw,3.45rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#FBF5E9]"
+            class="mt-4 font-display text-[clamp(2.05rem,4.3vw,3.45rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#FBF5E9]"
           >
             Craft Shaped by{" "}
             <span class="italic text-[#E1C68D]">Aroma, Texture</span> &amp; Restraint
           </h2>
 
-          <p class="mt-4 max-w-[54ch] text-[16px] leading-[1.7] text-[#F3E8D4]/90">
+          <p class="mt-4 max-w-[54ch] text-[15.5px] sm:text-[16px] leading-[1.68] text-[#F3E8D4]/90">
             These editorial notes celebrate the broader vocabulary of traditional Indian mithai. Specific ingredients and preparation methods used by Mahalakshmi Sweets are displayed individually once confirmed by the shop owner.
           </p>
         </div>
 
-        <dl class="mt-10 space-y-4">
+        <dl class="mt-7 sm:mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 sm:gap-4">
           {
             elements.map((item, idx) => (
               <div
-                class="reveal-pop-3d rounded-[16px] border border-[#C6A15B]/26 bg-[#290910]/55 p-5 sm:p-6 transition-colors duration-300 hover:border-[#E1C68D]/55"
+                class="reveal-pop-3d rounded-[16px] border border-[#C6A15B]/26 bg-[#290910]/55 p-4 sm:p-5 lg:p-6 transition-colors duration-300 hover:border-[#E1C68D]/55"
                 style={`--reveal-delay: ${idx * 80}ms`}
               >
                 <dt class="flex flex-wrap items-baseline justify-between gap-2">
@@ -96,7 +96,7 @@ const elements = [
                     <span class="text-[12px] font-semibold tabular-nums text-[#C6A15B]">
                       {item.num}
                     </span>
-                    <span class="font-display text-[1.45rem] font-medium text-[#FBF5E9]">
+                    <span class="font-display text-[1.32rem] sm:text-[1.45rem] font-medium text-[#FBF5E9]">
                       {item.title}
                     </span>
                   </div>
@@ -104,7 +104,7 @@ const elements = [
                     {item.devanagari}
                   </span>
                 </dt>
-                <dd class="mt-2.5 text-[14.5px] leading-[1.65] text-[#F3E8D4]/88">
+                <dd class="mt-2 text-[14px] sm:text-[14.5px] leading-[1.6] text-[#F3E8D4]/88">
                   {item.detail}
                 </dd>
               </div>
@@ -121,7 +121,7 @@ const elements = [
           data-parallax-max="22"
         >
           <div class="bezel-inner-dark overflow-hidden rounded-[17px]">
-            <div class="reveal-curtain aspect-[4/3] w-full overflow-hidden">
+            <div class="reveal-curtain aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] w-full overflow-hidden">
               {
                 storyImg && (
                   <Image

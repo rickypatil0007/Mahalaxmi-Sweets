@@ -230,7 +230,7 @@ export function CatalogueIsland({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: EASE_SILK_OUT }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 xl:gap-8 min-w-0"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 xl:gap-8 2xl:gap-9 min-w-0"
               data-testid="catalogue-grid"
             >
               {filteredProducts.map((product, idx) => (

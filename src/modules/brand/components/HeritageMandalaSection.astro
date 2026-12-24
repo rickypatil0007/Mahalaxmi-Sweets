@@ -25,7 +25,7 @@ const floatingPetals = [
 >
   <div
     data-mandala-stage
-    class="relative flex min-h-[100dvh] w-full flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-10 overflow-hidden"
+    class="mandala-stage-inner relative flex min-h-[100dvh] w-full flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-10 overflow-hidden"
   >
     <!-- Ambient Warm Golden Radial Halo (Scroll-Scrubbed Scale & Opacity) -->
     <div
@@ -42,7 +42,7 @@ const floatingPetals = [
       <!-- Layer 1: Outer 16-Petal Rangoli Ring -->
       <div
         data-mandala-outer
-        class="absolute h-[356px] w-[356px] sm:h-[490px] sm:w-[490px] lg:h-[640px] lg:w-[640px] xl:h-[700px] xl:w-[700px] will-change-transform"
+        class="mandala-ring-outer absolute h-[356px] w-[356px] sm:h-[490px] sm:w-[490px] lg:h-[640px] lg:w-[640px] xl:h-[700px] xl:w-[700px] will-change-transform"
       >
         <svg viewBox="0 0 400 400" class="h-full w-full" fill="none">
           <circle cx="200" cy="200" r="192" stroke="#C6A15B" stroke-width="0.9" stroke-opacity="0.55" />
@@ -75,7 +75,7 @@ const floatingPetals = [
       <!-- Layer 2: Middle 12-Petal Sacred Lotus Ring (Counter-Rotates) -->
       <div
         data-mandala-mid
-        class="absolute h-[268px] w-[268px] sm:h-[360px] sm:w-[360px] lg:h-[465px] lg:w-[465px] xl:h-[510px] xl:w-[510px] will-change-transform"
+        class="mandala-ring-mid absolute h-[268px] w-[268px] sm:h-[360px] sm:w-[360px] lg:h-[465px] lg:w-[465px] xl:h-[510px] xl:w-[510px] will-change-transform"
       >
         <svg viewBox="0 0 320 320" class="h-full w-full" fill="none">
           <circle cx="160" cy="160" r="144" stroke="#E1C68D" stroke-width="1.15" stroke-opacity="0.72" />
@@ -105,7 +105,7 @@ const floatingPetals = [
       <!-- Layer 3: Inner 8-Point Geometric Jaali Star Rosette -->
       <div
         data-mandala-inner
-        class="absolute h-[176px] w-[176px] sm:h-[232px] sm:w-[232px] lg:h-[295px] lg:w-[295px] xl:h-[325px] xl:w-[325px] will-change-transform"
+        class="mandala-ring-inner absolute h-[176px] w-[176px] sm:h-[232px] sm:w-[232px] lg:h-[295px] lg:w-[295px] xl:h-[325px] xl:w-[325px] will-change-transform"
       >
         <svg viewBox="0 0 220 220" class="h-full w-full" fill="none">
           <circle cx="110" cy="110" r="98" stroke="#E1C68D" stroke-width="1.2" stroke-opacity="0.75" />
