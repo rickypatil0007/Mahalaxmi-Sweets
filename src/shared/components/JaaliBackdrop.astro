@@ -1,0 +1,53 @@
+---
+interface Props {
+  tone?: "dark" | "light";
+  opacityClass?: string;
+  className?: string;
+  patternId?: string;
+}
+
+const {
+  tone = "dark",
+  opacityClass = "opacity-[0.06]",
+  className = "",
+  patternId = `jaali-${tone}`,
+} = Astro.props;
+
+const stroke = tone === "dark" ? "#E1C68D" : "#641B25";
+---
+
+<div
+  class={`pointer-events-none select-none overflow-hidden ${opacityClass} ${className}`}
+  aria-hidden="true"
+>
+  <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id={patternId} width="64" height="64" patternUnits="userSpaceOnUse">
+        <path
+          d="M32 4 L44 20 L60 32 L44 44 L32 60 L20 44 L4 32 L20 20 Z"
+          fill="none"
+          stroke={stroke}
+          stroke-width="0.8"
+        />
+        <circle cx="32" cy="32" r="7.5" fill="none" stroke={stroke} stroke-width="0.7" />
+        <path
+          d="M32 0 L32 4 M32 60 L32 64 M0 32 L4 32 M60 32 L64 32"
+          fill="none"
+          stroke={stroke}
+          stroke-width="0.7"
+        />
+        <rect
+          x="29.5"
+          y="29.5"
+          width="5"
+          height="5"
+          transform="rotate(45 32 32)"
+          fill="none"
+          stroke={stroke}
+          stroke-width="0.65"
+        />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+  </svg>
+</div>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  className?: string;
+  accent?: boolean;
+}
+
+const { className = "", accent = true } = Astro.props;
+---
+
+<div class={`relative ${className}`}>
+  <!-- Subtle Outer Concentric Gold Mughal Arch Hairline -->
+  {
+    accent && (
+      <div
+        class="pointer-events-none absolute -inset-2.5 sm:-inset-3.5 rounded-t-[999px] rounded-b-[1.5rem] border border-[#C6A15B]/45"
+        aria-hidden="true"
+      >
+        <div
+          class="absolute -top-[5px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#C6A15B] ring-4 ring-[#FBF5E9]"
+        />
+      </div>
+    )
+  }
+  <!-- Inner Arch Mask Frame -->
+  <div
+    class="relative overflow-hidden rounded-t-[999px] rounded-b-[1.15rem] border border-[#C6A15B]/55 bg-[#F3E8D4] shadow-[0_28px_64px_-24px_rgba(60,16,25,0.28)] aspect-[3/4] w-full"
+  >
+    <slot />
+    <!-- Subtle inner metallic lip highlight -->
+    <div
+      class="pointer-events-none absolute inset-0 rounded-t-[999px] rounded-b-[1.15rem] ring-1 ring-inset ring-white/35"
+      aria-hidden="true"
+    />
+  </div>
+</div>

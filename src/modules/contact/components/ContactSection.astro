@@ -1,0 +1,284 @@
+---
+import type { BusinessInfo } from "@/shared/schemas/siteSchemas";
+import {
+  buildInquiryMailto,
+  getCallableTelHref,
+  getSafeHref,
+} from "@/shared/utils/formatters";
+import SectionEyebrow from "@/shared/components/SectionEyebrow.astro";
+import { CopyDetailButton } from "./CopyDetailButton";
+import { MapEmbedIsland } from "./MapEmbedIsland";
+
+interface Props {
+  business: BusinessInfo;
+}
+
+const { business } = Astro.props;
+const safeMaps = getSafeHref(business.googleMapsUrl);
+const telHref = getCallableTelHref(business);
+const mailHref = getSafeHref(buildInquiryMailto(business.email));
+const whatsappHref = business.whatsappNumber
+  ? getSafeHref(`https://wa.me/${business.whatsappNumber.replace(/\D/g, "")}`)
+  : null;
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="relative w-full overflow-x-clip bg-[#FBF5E9] py-16 sm:py-20 lg:py-28 border-t border-[#C6A15B]/25"
+>
+  <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-14">
+      <!-- Left Column: Centralized Contact Dossier -->
+      <div class="reveal-slide-left lg:col-span-6 min-w-0">
+        <SectionEyebrow
+          label="Visit & Inquire"
+          devanagari="संपर्क"
+          tone="light"
+        />
+
+        <h2
+          id="contact-heading"
+          class="mt-3.5 font-display text-[clamp(2.1rem,4.2vw,3.35rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#3C1019]"
+        >
+          Connect Directly with{" "}
+          <span class="italic text-[#641B25]">{business.name}</span>
+        </h2>
+
+        <p class="mt-4 max-w-[54ch] text-[16px] leading-[1.68] text-[#5E4A43]">
+          For daily availability, festive assortments, custom gift inquiries, or directions, please reach out using the centralized contact details below. Placeholder fields are transparently labelled until replaced with verified shop details.
+        </p>
+
+        <!-- Hairline Contact Matrix -->
+        <dl class="mt-8 divide-y divide-[#E3D3B7] border-y border-[#E3D3B7]">
+          <div class="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#805F1E]">
+              Email / Gmail
+            </dt>
+            <dd class="text-[15px] text-[#30231F] sm:text-right min-w-0">
+              {
+                mailHref && business.email ? (
+                  <div class="flex flex-col sm:items-end gap-1">
+                    <a
+                      href={mailHref}
+                      class="font-semibold text-[#641B25] underline decoration-[#C6A15B]/55 underline-offset-4 hover:text-[#3C1019] break-all"
+                      data-testid="contact-email-link"
+                    >
+                      {business.email}
+                    </a>
+                    {business.emailIsPlaceholder && (
+                      <span class="inline-flex items-center rounded-full border border-[#C6A15B]/45 bg-[#F3E8D4] px-2.5 py-0.5 text-[11px] font-medium text-[#74551A]">
+                        Replace in business.json before launch
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <span class="text-[#74551A] font-medium">
+                    OWNER VERIFICATION REQUIRED
+                  </span>
+                )
+              }
+            </dd>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#805F1E]">
+              Telephone
+            </dt>
+            <dd class="text-[15px] text-[#30231F] sm:text-right">
+              {
+                telHref ? (
+                  <a
+                    href={telHref}
+                    class="font-semibold text-[#641B25] hover:underline underline-offset-4 tabular-nums"
+                  >
+                    {business.telephoneDisplay ?? business.telephone}
+                  </a>
+                ) : business.telephoneDisplay ? (
+                  <div class="flex flex-col sm:items-end gap-1">
+                    <span
+                      class="font-medium text-[#30231F] tabular-nums"
+                      data-testid="contact-demo-phone"
+                    >
+                      {business.telephoneDisplay}
+                    </span>
+                    <span class="inline-flex items-center rounded-full border border-[#174C42]/25 bg-[#F3E8D4] px-2.5 py-0.5 text-[11px] font-medium text-[#174C42]">
+                      Demo / Placeholder Number — Calling Disabled
+                    </span>
+                  </div>
+                ) : (
+                  <span class="text-[#74551A] font-medium">
+                    OWNER VERIFICATION REQUIRED
+                  </span>
+                )
+              }
+            </dd>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-8">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#805F1E] shrink-0">
+              Shop Address
+            </dt>
+            <dd class="text-[15px] text-[#30231F] sm:text-right">
+              {
+                business.address ?? (
+                  <span class="text-[#74551A] font-medium">
+                    OWNER VERIFICATION REQUIRED
+                  </span>
+                )
+              }
+            </dd>
+          </div>
+
+          <div class="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5">
+            <dt class="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#805F1E]">
+              Operating Hours
+            </dt>
+            <dd class="text-[15px] text-[#30231F] sm:text-right">
+              {
+                business.hours.length > 0 ? (
+                  <ul class="space-y-1">
+                    {business.hours.map((row) => (
+                      <li>
+                        <span class="font-medium">{row.days}:</span> {row.hours}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span class="text-[#74551A] font-medium">
+                    OWNER VERIFICATION REQUIRED
+                  </span>
+                )
+              }
+            </dd>
+          </div>
+        </dl>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          {
+            mailHref && (
+              <a
+                href={mailHref}
+                class="press-tactile action-pill-primary action-pill-shimmer inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#641B25] pl-6 pr-2.5 py-2 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#3C1019] shadow-[0_12px_28px_-12px_rgba(100,27,37,0.45)]"
+                data-testid="contact-email-cta"
+              >
+                <span>Email Us</span>
+                <span
+                  class="action-pill-icon flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF]/16"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 20 20" class="w-4 h-4" fill="none">
+                    <path
+                      d="M3.5 5.5H16.5V14.5H3.5V5.5ZM3.5 6L10 10.75L16.5 6"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+            )
+          }
+
+          {
+            business.email && (
+              <CopyDetailButton
+                client:visible
+                value={business.email}
+                label="Copy Email"
+                announcement={`Email copied: ${business.email}`}
+              />
+            )
+          }
+
+          {
+            telHref && (
+              <a
+                href={telHref}
+                class="press-tactile inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#641B25]/35 bg-[#FBF5E9] px-6 text-[14px] font-medium text-[#641B25] hover:border-[#641B25] hover:bg-[#F3E8D4]"
+              >
+                Call Now
+              </a>
+            )
+          }
+
+          {
+            whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="press-tactile inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#174C42] px-6 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#17372E]"
+              >
+                WhatsApp Inquiry
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Signature Deep Burgundy Location Pavilion -->
+      <div class="reveal-slide-right lg:col-span-6 min-w-0 dark-surface">
+        <div
+          class="bezel-outer-dark"
+          data-parallax-speed="-0.03"
+          data-parallax-max="24"
+        >
+          <div class="bezel-inner-dark p-6 sm:p-8 text-[#FBF5E9]">
+            <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#E1C68D]">
+              Store Location
+            </p>
+            <h3 class="mt-2 font-display text-[clamp(1.75rem,2.8vw,2.35rem)] font-medium leading-tight text-[#FBF5E9]">
+              {business.name}
+            </h3>
+
+            <p class="mt-3 text-[15px] leading-[1.65] text-[#F3E8D4]/90">
+              {
+                business.googleMapsVerified && business.address
+                  ? business.address
+                  : "Starting Google Maps link provided by the project brief. Please verify the exact pin matches the shop before publishing final address details."
+              }
+            </p>
+
+            {
+              safeMaps && (
+                <a
+                  href={safeMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="press-tactile action-pill-shimmer mt-6 inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#E1C68D] px-7 text-[14px] font-semibold tracking-[0.03em] text-[#3C1019] hover:bg-[#FBF5E9]"
+                >
+                  <span>Get Directions on Google Maps</span>
+                  <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                    <path
+                      d="M5 15L15 5M15 5H7.5M15 5V12.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              )
+            }
+
+            <MapEmbedIsland
+              client:visible
+              embedUrl={business.googleMapsEmbedUrl}
+              mapsUrl={business.googleMapsUrl}
+            />
+
+            <p class="mt-4 text-[12px] text-[#E1C68D]/85 break-all">
+              Reference link:{" "}
+              <span class="underline decoration-[#C6A15B]/45 underline-offset-4">
+                {business.googleMapsUrl}
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

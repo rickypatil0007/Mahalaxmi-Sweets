@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output & Astro generated types
+dist/
+.astro/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Python bytecode
+__pycache__/
+*.py[cod]

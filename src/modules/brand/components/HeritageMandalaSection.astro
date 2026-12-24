@@ -1,0 +1,242 @@
+---
+/**
+ * Signature Bidirectional Scroll-Driven Indian Heritage Centerpiece
+ * Powered by GSAP + ScrollTrigger (scrubbed, pinned via gsap.matchMedia()).
+ * ZERO `once: true` — plays forward on scroll down AND reverses smoothly on scroll up.
+ */
+const outerPetals = Array.from({ length: 16 }, (_, i) => i * 22.5);
+const midLotus = Array.from({ length: 12 }, (_, i) => i * 30);
+const innerRays = Array.from({ length: 8 }, (_, i) => i * 45);
+const floatingPetals = [
+  { top: "14%", left: "14%", rot: -22, size: "w-7 h-7 sm:w-9 sm:h-9", depth: 1.2 },
+  { top: "20%", right: "14%", rot: 34, size: "w-6 h-6 sm:w-8 sm:h-8", depth: 0.9 },
+  { top: "68%", left: "10%", rot: 48, size: "w-8 h-8 sm:w-10 sm:h-10", depth: 1.35 },
+  { top: "72%", right: "12%", rot: -42, size: "w-7 h-7 sm:w-9 sm:h-9", depth: 1.1 },
+  { top: "42%", left: "6%", rot: 14, size: "w-5 h-5 sm:w-7 sm:h-7", depth: 0.85 },
+  { top: "44%", right: "7%", rot: -18, size: "w-5 h-5 sm:w-7 sm:h-7", depth: 0.95 },
+];
+---
+
+<section
+  id="heritage-mandala"
+  aria-labelledby="mandala-heading"
+  class="dark-surface relative w-full overflow-hidden bg-gradient-to-b from-[#290910] via-[#3C1019] to-[#4E1420] text-[#FBF5E9]"
+  style="perspective: 1200px;"
+>
+  <div
+    data-mandala-stage
+    class="relative flex min-h-[100dvh] w-full flex-col items-center justify-center px-4 py-16 sm:px-6 lg:px-10 overflow-hidden"
+  >
+    <!-- Ambient Warm Golden Radial Halo (Scroll-Scrubbed Scale & Opacity) -->
+    <div
+      data-mandala-glow
+      class="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] sm:h-[540px] sm:w-[540px] lg:h-[680px] lg:w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(225,198,141,0.22)_0%,rgba(198,161,91,0.09)_38%,transparent_72%)]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Monumental Multi-Layered Royal Indian Mandala / Rangoli (GPU Wrapper Transforms) -->
+    <div
+      class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      aria-hidden="true"
+    >
+      <!-- Layer 1: Outer 16-Petal Rangoli Ring -->
+      <div
+        data-mandala-outer
+        class="absolute h-[356px] w-[356px] sm:h-[490px] sm:w-[490px] lg:h-[640px] lg:w-[640px] xl:h-[700px] xl:w-[700px] will-change-transform"
+      >
+        <svg viewBox="0 0 400 400" class="h-full w-full" fill="none">
+          <circle cx="200" cy="200" r="192" stroke="#C6A15B" stroke-width="0.9" stroke-opacity="0.55" />
+          <circle cx="200" cy="200" r="181" stroke="#E1C68D" stroke-width="0.8" stroke-dasharray="3 6" stroke-opacity="0.65" />
+          <circle cx="200" cy="200" r="158" stroke="#C6A15B" stroke-width="1" stroke-opacity="0.48" />
+          {
+            outerPetals.map((deg) => (
+              <g transform={`rotate(${deg} 200 200)`}>
+                <path
+                  d="M200 12 C214 34, 216 58, 200 78 C184 58, 186 34, 200 12 Z"
+                  stroke="#E1C68D"
+                  stroke-width="1.05"
+                  stroke-opacity="0.72"
+                  fill="#C6A15B"
+                  fill-opacity="0.06"
+                />
+                <circle cx="200" cy="36" r="2.2" fill="#E1C68D" fill-opacity="0.75" />
+                <path
+                  d="M200 16 L206 24 L200 32 L194 24 Z"
+                  stroke="#C6A15B"
+                  stroke-width="0.7"
+                  stroke-opacity="0.5"
+                />
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+
+      <!-- Layer 2: Middle 12-Petal Sacred Lotus Ring (Counter-Rotates) -->
+      <div
+        data-mandala-mid
+        class="absolute h-[268px] w-[268px] sm:h-[360px] sm:w-[360px] lg:h-[465px] lg:w-[465px] xl:h-[510px] xl:w-[510px] will-change-transform"
+      >
+        <svg viewBox="0 0 320 320" class="h-full w-full" fill="none">
+          <circle cx="160" cy="160" r="144" stroke="#E1C68D" stroke-width="1.15" stroke-opacity="0.72" />
+          <circle cx="160" cy="160" r="132" stroke="#C6A15B" stroke-width="0.8" stroke-dasharray="6 5" stroke-opacity="0.6" />
+          {
+            midLotus.map((deg) => (
+              <g transform={`rotate(${deg} 160 160)`}>
+                <path
+                  d="M160 22 C180 54, 180 96, 160 122 C140 96, 140 54, 160 22 Z"
+                  stroke="#E1C68D"
+                  stroke-width="1.25"
+                  fill="#E1C68D"
+                  fill-opacity="0.075"
+                />
+                <path
+                  d="M160 40 C169 62, 169 84, 160 104 C151 84, 151 62, 160 40 Z"
+                  stroke="#C6A15B"
+                  stroke-width="0.85"
+                  stroke-opacity="0.68"
+                />
+              </g>
+            ))
+          }
+        </svg>
+      </div>
+
+      <!-- Layer 3: Inner 8-Point Geometric Jaali Star Rosette -->
+      <div
+        data-mandala-inner
+        class="absolute h-[176px] w-[176px] sm:h-[232px] sm:w-[232px] lg:h-[295px] lg:w-[295px] xl:h-[325px] xl:w-[325px] will-change-transform"
+      >
+        <svg viewBox="0 0 220 220" class="h-full w-full" fill="none">
+          <circle cx="110" cy="110" r="98" stroke="#E1C68D" stroke-width="1.2" stroke-opacity="0.75" />
+          <rect
+            x="40"
+            y="40"
+            width="140"
+            height="140"
+            stroke="#C6A15B"
+            stroke-width="1.15"
+            fill="#641B25"
+            fill-opacity="0.22"
+          />
+          <rect
+            x="40"
+            y="40"
+            width="140"
+            height="140"
+            transform="rotate(45 110 110)"
+            stroke="#E1C68D"
+            stroke-width="1.15"
+            fill="#C6A15B"
+            fill-opacity="0.05"
+          />
+          {
+            innerRays.map((deg) => (
+              <g transform={`rotate(${deg} 110 110)`}>
+                <path
+                  d="M110 14 L118 44 L110 58 L102 44 Z"
+                  stroke="#E1C68D"
+                  stroke-width="0.95"
+                  fill="#E1C68D"
+                  fill-opacity="0.16"
+                />
+              </g>
+            ))
+          }
+          <circle cx="110" cy="110" r="24" stroke="#E1C68D" stroke-width="1.2" />
+          <circle cx="110" cy="110" r="7" fill="#E1C68D" fill-opacity="0.85" />
+        </svg>
+      </div>
+
+      <!-- Layer 4: Floating Ornamental Lotus Petals Emerging in Depth -->
+      {
+        floatingPetals.map((petal, idx) => (
+          <div
+            data-mandala-petal
+            data-petal-index={idx}
+            style={{
+              top: petal.top,
+              left: petal.left,
+              right: petal.right,
+              transform: `rotate(${petal.rot}deg)`,
+            }}
+            class={`absolute ${petal.size} will-change-transform ${
+              idx >= 4 ? "hidden sm:block" : ""
+            }`}
+          >
+            <svg viewBox="0 0 40 40" class="h-full w-full" fill="none">
+              <path
+                d="M20 4 C30 14, 30 26, 20 36 C10 26, 10 14, 20 4 Z"
+                stroke="#E1C68D"
+                stroke-width="1.1"
+                fill="#C6A15B"
+                fill-opacity="0.18"
+              />
+              <path d="M20 10 V30" stroke="#E1C68D" stroke-width="0.7" stroke-opacity="0.65" />
+            </svg>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Foreground Poetic Centerpiece Copy (Soft Radial Cushion + Shadow Keeps Mandala Vivid!) -->
+    <div
+      data-mandala-copy
+      class="relative z-[2] mx-auto max-w-[660px] text-center px-5 py-7 sm:px-10 sm:py-9 rounded-[28px] bg-[radial-gradient(ellipse_at_center,rgba(41,9,16,0.58)_0%,rgba(41,9,16,0.34)_52%,transparent_78%)]"
+      style="text-shadow: 0 2px 18px rgba(24, 5, 9, 0.92);"
+    >
+      <p class="text-[12px] font-semibold uppercase tracking-[0.22em] text-[#E1C68D]">
+        <span>Living Heritage</span>
+        <span class="mx-2 opacity-60" aria-hidden="true">·</span>
+        <span lang="hi" class="font-devanagari text-[15px]">परंपरा</span>
+      </p>
+
+      <h2
+        id="mandala-heading"
+        class="mt-4 font-display text-[clamp(2.25rem,5.4vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#FBF5E9]"
+      >
+        Geometry Crafted for{" "}
+        <span class="italic text-[#E1C68D]">Celebration</span>
+      </h2>
+
+      <p
+        data-mandala-sub
+        class="mt-4 mx-auto max-w-[46ch] text-[clamp(0.95rem,1.25vw,1.1rem)] leading-[1.68] text-[#F3E8D4]/92"
+      >
+        Scroll slowly — or return upward at any moment — as concentric lotus and rangoli geometry emerges from shadow into foreground relief before opening onto Traditional Farsan.
+      </p>
+
+      <div
+        data-mandala-cta
+        class="mt-6 flex flex-wrap items-center justify-center gap-3"
+      >
+        <a
+          href="#farsan"
+          class="press-tactile inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#E1C68D]/55 bg-[#290910]/65 px-6 text-[13px] font-medium tracking-[0.06em] uppercase text-[#FBF5E9] hover:border-[#E1C68D] hover:bg-[#641B25]"
+        >
+          <span>Continue to Farsan</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Phase Indicator -->
+    <div
+      class="absolute bottom-6 left-1/2 -translate-x-1/2 z-[2] w-[calc(100%-3rem)] max-w-[420px] flex flex-col items-center gap-2"
+      aria-hidden="true"
+    >
+      <div class="flex w-full justify-between text-[10px] font-medium uppercase tracking-[0.18em] text-[#E1C68D]/80">
+        <span>01 Emerge</span>
+        <span>02 Unfold</span>
+        <span>03 Reveal</span>
+        <span>04 Exit</span>
+      </div>
+      <div class="h-[2px] w-full overflow-hidden rounded-full bg-[#E1C68D]/20">
+        <div
+          data-mandala-progress
+          class="h-full w-full origin-left bg-gradient-to-r from-[#C6A15B] via-[#E1C68D] to-[#FBF5E9] scale-x-0"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,176 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { ProductDetailIsland } from "@/modules/catalogue";
+import { loadBusinessInfo, loadSweetCardDTOs } from "@/shared/utils/dataLoader";
+import type { SweetCardDTO } from "@/shared/schemas/siteSchemas";
+import { LotusMark } from "@/shared/components/LotusMark";
+
+export async function getStaticPaths() {
+  const allProducts = await loadSweetCardDTOs();
+  return allProducts.map((product) => ({
+    params: { slug: product.slug },
+    props: { product, allProducts },
+  }));
+}
+
+interface Props {
+  product: SweetCardDTO;
+  allProducts: SweetCardDTO[];
+}
+
+const { product, allProducts } = Astro.props;
+const business = loadBusinessInfo();
+
+const relatedSameCat = allProducts.filter(
+  (p) => p.id !== product.id && p.categoryId === product.categoryId,
+);
+const relatedOthers = allProducts.filter(
+  (p) => p.id !== product.id && p.categoryId !== product.categoryId,
+);
+const related = [...relatedSameCat, ...relatedOthers].slice(0, 3);
+---
+
+<BaseLayout
+  title={`${product.name} | ${business.name}`}
+  description={product.shortDescription}
+  currentPath={`/sweets/${product.slug}/`}
+>
+  <article class="bg-[#FBF5E9] pt-[92px] pb-16 sm:pt-[108px] sm:pb-24">
+    <div class="mx-auto w-full max-w-[1260px] px-4 sm:px-6 lg:px-10 xl:px-12">
+      <!-- Breadcrumb & Return Navigation -->
+      <nav
+        aria-label="Breadcrumb"
+        class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#E3D3B7] pb-4 text-[13px] text-[#5E4A43]"
+      >
+        <ol class="flex flex-wrap items-center gap-2">
+          <li>
+            <a href="/" class="hover:text-[#641B25] transition-colors">Home</a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <a href="/#mithai" class="hover:text-[#641B25] transition-colors">
+              Our Mithai
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-medium text-[#3C1019]">
+            {product.name}
+          </li>
+        </ol>
+
+        <a
+          href="/#mithai"
+          class="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[#641B25] hover:text-[#3C1019]"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Collection</span>
+        </a>
+      </nav>
+
+      <!-- Main Editorial 2-Column Product Composition -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-14">
+        <!-- Product Gallery Frame -->
+        <div class="lg:col-span-6 min-w-0">
+          <div class="bezel-outer">
+            <div class="bezel-inner overflow-hidden rounded-[17px]">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-[#F3E8D4]">
+                {
+                  product.imageSrc ? (
+                    <img
+                      src={product.imageSrc}
+                      alt={product.media.alt}
+                      width={product.imageWidth ?? 900}
+                      height={product.imageHeight ?? 675}
+                      loading="eager"
+                      fetchpriority="high"
+                      class="h-full w-full object-cover object-center"
+                    />
+                  ) : (
+                    <div class="flex h-full w-full items-center justify-center">
+                      <LotusMark className="w-12 h-12 opacity-75" />
+                    </div>
+                  )
+                }
+              </div>
+            </div>
+          </div>
+
+          {
+            product.media.mediaOrigin === "illustrative_editorial" && (
+              <p class="mt-3 text-[12px] text-[#5E4A43]">
+                Illustrative studio imagery shown pending official Mahalakshmi Sweets shop photography.
+              </p>
+            )
+          }
+        </div>
+
+        <!-- Product Tasting Dossier Island -->
+        <div class="lg:col-span-6 min-w-0">
+          <ProductDetailIsland
+            client:load
+            product={product}
+            business={business}
+          />
+        </div>
+      </div>
+
+      <!-- Related Entries Section -->
+      {
+        related.length > 0 && (
+          <section
+            aria-labelledby="related-heading"
+            class="mt-16 sm:mt-24 border-t border-[#C6A15B]/30 pt-12"
+          >
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <h2
+                id="related-heading"
+                class="font-display text-[clamp(1.75rem,3vw,2.45rem)] font-normal text-[#3C1019]"
+              >
+                Explore More From the Collection
+              </h2>
+              <a
+                href="/#mithai"
+                class="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#641B25] hover:underline underline-offset-4"
+              >
+                View All &rarr;
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {related.map((item) => (
+                <a
+                  href={`/sweets/${item.slug}/`}
+                  class="group bezel-outer mithai-card-hover block overflow-hidden min-w-0"
+                >
+                  <div class="bezel-inner flex flex-col h-full overflow-hidden rounded-[17px]">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-[#F3E8D4]">
+                      {item.imageSrc && (
+                        <img
+                          src={item.imageSrc}
+                          alt={item.media.alt}
+                          width={item.imageWidth ?? 900}
+                          height={item.imageHeight ?? 675}
+                          loading="eager"
+                          decoding="sync"
+                          class="mithai-card-photo h-full w-full object-cover object-center"
+                        />
+                      )}
+                    </div>
+                    <div class="p-4.5">
+                      <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#805F1E]">
+                        {item.categoryName}
+                      </span>
+                      <h3 class="mt-1 font-display text-[1.4rem] font-semibold text-[#3C1019] group-hover:text-[#641B25] transition-colors">
+                        {item.name}
+                      </h3>
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>

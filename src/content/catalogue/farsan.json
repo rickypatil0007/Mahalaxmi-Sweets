@@ -1,0 +1,54 @@
+[
+  {
+    "id": "FR-PREV-001",
+    "slug": "dhokla-khaman-style",
+    "name": "Khaman & Dhokla",
+    "categoryLabel": "Steamed Farsan",
+    "shortDescription": "Illustrative preview slot: airy steamed savoury squares finished with delicate tempering notes. Official shop availability and recipe pending verification.",
+    "textureTag": "Soft & Spongy",
+    "tasteTag": "Mildly Tangy · Savoury",
+    "assetKey": "farsan-khaman-dhokla",
+    "alt": "Illustrative studio photograph of golden-yellow square khaman dhokla garnished with mustard seeds and coriander leaves on matte cream stoneware",
+    "mediaOrigin": "illustrative_editorial",
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "FR-PREV-002",
+    "slug": "khandvi-style",
+    "name": "Khandvi",
+    "categoryLabel": "Delicate Rolls",
+    "shortDescription": "Illustrative preview slot: thin, velvety coiled savoury rolls garnished with sesame, mustard seeds, and coconut. Official menu status, ingredients, and rate pending verification.",
+    "textureTag": "Silky & Rolled",
+    "tasteTag": "Gentle · Tempered",
+    "assetKey": "farsan-khandvi",
+    "alt": "Illustrative studio photograph of silky yellow coiled khandvi rolls garnished with coconut, mustard seeds, sesame, and coriander on a warm ivory stoneware plate beside green chutney and an antique brass spoon",
+    "mediaOrigin": "illustrative_editorial",
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "FR-PREV-003",
+    "slug": "fafda-gathiya-style",
+    "name": "Fafda & Gathiya",
+    "categoryLabel": "Crisp Gujarati Classics",
+    "shortDescription": "Illustrative preview slot: light, crisp gram-flour strips and curled savoury strands. Confirm exact varieties, chutney accompaniments, and pricing with the shop.",
+    "textureTag": "Crisp & Airy",
+    "tasteTag": "Warm · Savoury",
+    "assetKey": "farsan-fafda-gathiya",
+    "alt": "Illustrative studio photograph of crisp golden fafda strips and gathiya on cream parchment inside an antique hammered brass platter beside a small brass bowl of papaya sambharo and a green chilli",
+    "mediaOrigin": "illustrative_editorial",
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "FR-PREV-004",
+    "slug": "patra-chevdo-style",
+    "name": "Patra & Chevdo",
+    "categoryLabel": "Traditional Savouries",
+    "shortDescription": "Illustrative preview slot: spiral-sliced traditional leaf rolls paired with dry roasted savoury mix. Availability, ingredients, and pack sizes pending owner verification.",
+    "textureTag": "Layered & Crunchy",
+    "tasteTag": "Sweet-Spicy · Toasted",
+    "assetKey": "farsan-patra-chevdo",
+    "alt": "Illustrative studio photograph of spiral sliced patra rolls on dark peacock-green ceramic beside a brass bowl of golden roasted chevdo mix",
+    "mediaOrigin": "illustrative_editorial",
+    "verificationStatus": "owner_verification_required"
+  }
+]

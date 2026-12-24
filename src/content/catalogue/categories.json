@@ -1,0 +1,56 @@
+[
+  {
+    "id": "dry-fruit-sweets",
+    "name": "Dry Fruit Sweets",
+    "nameDevanagari": null,
+    "description": "Illustrative category — confirm against the actual Mahalakshmi Sweets counter menu.",
+    "sortOrder": 1,
+    "isActive": true,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "laddu-collection",
+    "name": "Laddu Collection",
+    "nameDevanagari": null,
+    "description": "Illustrative category — confirm against the actual Mahalakshmi Sweets counter menu.",
+    "sortOrder": 2,
+    "isActive": true,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "milk-sweets",
+    "name": "Milk Sweets",
+    "nameDevanagari": null,
+    "description": "Illustrative category — confirm against the actual Mahalakshmi Sweets counter menu.",
+    "sortOrder": 3,
+    "isActive": true,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "bengali-sweets",
+    "name": "Bengali Sweets",
+    "nameDevanagari": null,
+    "description": "Illustrative category — confirm against the actual Mahalakshmi Sweets counter menu.",
+    "sortOrder": 4,
+    "isActive": true,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "traditional-mithai",
+    "name": "Traditional Mithai",
+    "nameDevanagari": null,
+    "description": "Illustrative category — confirm against the actual Mahalakshmi Sweets counter menu.",
+    "sortOrder": 5,
+    "isActive": true,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "festive-specialities",
+    "name": "Festive Specialities",
+    "nameDevanagari": null,
+    "description": "Illustrative category — confirm against the actual Mahalakshmi Sweets counter menu.",
+    "sortOrder": 6,
+    "isActive": true,
+    "verificationStatus": "owner_verification_required"
+  }
+]

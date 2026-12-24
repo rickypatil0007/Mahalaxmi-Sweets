@@ -1,0 +1,8 @@
+# Mahalakshmi Sweets — robots.txt
+# NOTE: Preview/staging builds emit <meta name="robots" content="noindex, nofollow" />
+# until owner verification is complete in src/content/site/business.json.
+# Once verified domain is live, add:
+# Sitemap: https://<verified-domain>/sitemap-index.xml
+
+User-agent: *
+Allow: /

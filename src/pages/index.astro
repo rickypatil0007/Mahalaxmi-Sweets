@@ -1,0 +1,93 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HeroSection from "@/modules/brand/components/HeroSection.astro";
+import BrandIntroSection from "@/modules/brand/components/BrandIntroSection.astro";
+import HeritageMandalaSection from "@/modules/brand/components/HeritageMandalaSection.astro";
+import FarsanSection from "@/modules/brand/components/FarsanSection.astro";
+import VisualStorySection from "@/modules/brand/components/VisualStorySection.astro";
+import CollectionsSection from "@/modules/brand/components/CollectionsSection.astro";
+import ContactSection from "@/modules/contact/components/ContactSection.astro";
+import { CatalogueIsland } from "@/modules/catalogue";
+import SectionEyebrow from "@/shared/components/SectionEyebrow.astro";
+import {
+  isPreviewCatalogueEnabled,
+  loadBusinessInfo,
+  loadCategories,
+  loadCollections,
+  loadFarsanItems,
+  loadSweetCardDTOs,
+} from "@/shared/utils/dataLoader";
+
+const business = loadBusinessInfo();
+const categories = loadCategories();
+const collections = loadCollections();
+const farsanItems = loadFarsanItems();
+const products = await loadSweetCardDTOs();
+const isPreviewMode = isPreviewCatalogueEnabled();
+---
+
+<BaseLayout
+  title={`${business.name} — The Art of Traditional Indian Mithai`}
+  description="Explore the digital sweets catalogue and business inquiry showcase of Mahalakshmi Sweets — traditional Indian mithai presentation, sensory details, and direct shop contact."
+  currentPath="/"
+>
+  <!-- SECTION 2: Cinematic Mughal Arch Hero -->
+  <HeroSection business={business} />
+
+  <!-- SECTION 3: Brand Introduction Chamber -->
+  <BrandIntroSection
+    business={business}
+    categoryCount={categories.length}
+    productCount={products.length}
+    collectionCount={collections.length}
+  />
+
+  <!-- SECTION 4: Discover Our Mithai (Interactive Catalogue + Quick View) -->
+  <section
+    id="mithai"
+    aria-labelledby="mithai-heading"
+    class="relative w-full bg-[#FBF5E9] py-16 sm:py-20 lg:py-28"
+  >
+    <div class="mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div class="reveal-chamber max-w-[66ch] mb-8 lg:mb-10">
+        <SectionEyebrow
+          label="Discover Our Mithai"
+          devanagari="मिठाई संग्रह"
+          tone="light"
+        />
+        <h2
+          id="mithai-heading"
+          class="mt-3.5 font-display text-[clamp(2.1rem,4.3vw,3.45rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#3C1019]"
+        >
+          The Mithai Collection
+        </h2>
+        <p class="mt-3 text-[16px] leading-[1.68] text-[#5E4A43]">
+          Search by sweet name, explore categories, inspect sensory notes, or open a dedicated tasting sheet for every entry.
+        </p>
+      </div>
+
+      <CatalogueIsland
+        client:load
+        products={products}
+        categories={categories}
+        business={business}
+        isPreviewMode={isPreviewMode}
+      />
+    </div>
+  </section>
+
+  <!-- SECTION 5: Signature Bidirectional Scroll-Driven Indian Heritage Mandala -->
+  <HeritageMandalaSection />
+
+  <!-- SECTION 6: Traditional Farsan (Bidirectional Scrubbed Reveal) -->
+  <FarsanSection items={farsanItems} isPreviewMode={isPreviewMode} />
+
+  <!-- SECTION 7: Visual Storytelling Chamber (Deep Burgundy) -->
+  <VisualStorySection />
+
+  <!-- SECTION 7: Special Collections (Owner-Configurable Pavilions) -->
+  <CollectionsSection collections={collections} isPreviewMode={isPreviewMode} />
+
+  <!-- SECTION 8: Contact & Store Location -->
+  <ContactSection business={business} />
+</BaseLayout>

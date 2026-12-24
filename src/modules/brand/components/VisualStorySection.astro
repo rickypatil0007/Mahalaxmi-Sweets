@@ -1,0 +1,151 @@
+---
+import { Image } from "astro:assets";
+import { getMediaAsset } from "@/shared/utils/mediaRegistry";
+import JaaliBackdrop from "@/shared/components/JaaliBackdrop.astro";
+import OrnamentDivider from "@/shared/components/OrnamentDivider.astro";
+import SectionEyebrow from "@/shared/components/SectionEyebrow.astro";
+
+const storyImg = getMediaAsset("story-ingredients");
+
+const elements = [
+  {
+    num: "01",
+    title: "Saffron & Golden Warmth",
+    devanagari: "केसर",
+    detail:
+      "Delicate floral strands long cherished across Indian celebrations for luminous colour and unmistakable aroma.",
+  },
+  {
+    num: "02",
+    title: "Green Cardamom",
+    devanagari: "इलायची",
+    detail:
+      "Fragrant crushed pods lending subtle cooling spice to milk reductions, syrupy classics, and festive laddus.",
+  },
+  {
+    num: "03",
+    title: "Pistachios & Almonds",
+    devanagari: "मेवा",
+    detail:
+      "Crisp emerald slivers and blanched nuts bringing balance, natural richness, and tactile contrast to soft confections.",
+  },
+  {
+    num: "04",
+    title: "Time & Patience",
+    devanagari: "परंपरा",
+    detail:
+      "Across India's sweet-making traditions, texture is shaped gently by slow roasting, careful simmering, and poised presentation.",
+  },
+];
+---
+
+<section
+  id="story"
+  aria-labelledby="story-heading"
+  class="dark-surface relative w-full bg-[#3C1019] py-16 sm:py-20 lg:py-28 text-[#FBF5E9]"
+>
+  <!-- Subtle Drifting Vector Jaali Lattice Tracery (Clipped Inside Own Wrapper So Sticky Works!) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      data-parallax-speed="-0.12"
+      data-parallax-max="40"
+      class="absolute -inset-y-12 inset-x-0"
+    >
+      <JaaliBackdrop
+        tone="dark"
+        opacityClass="opacity-[0.06]"
+        patternId="jaali-story"
+        className="h-full w-full"
+      />
+    </div>
+  </div>
+
+  <div class="relative z-[1] mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-14 xl:gap-16">
+      <!-- Scrolling Narrative Column -->
+      <div class="lg:col-span-6 min-w-0">
+        <div class="reveal-slide-left">
+          <SectionEyebrow
+            label="The Language of Mithai"
+            devanagari="स्वाद और सुगंध"
+            tone="dark"
+          />
+
+          <h2
+            id="story-heading"
+            class="mt-4 font-display text-[clamp(2.1rem,4.3vw,3.45rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#FBF5E9]"
+          >
+            Craft Shaped by{" "}
+            <span class="italic text-[#E1C68D]">Aroma, Texture</span> &amp; Restraint
+          </h2>
+
+          <p class="mt-4 max-w-[54ch] text-[16px] leading-[1.7] text-[#F3E8D4]/90">
+            These editorial notes celebrate the broader vocabulary of traditional Indian mithai. Specific ingredients and preparation methods used by Mahalakshmi Sweets are displayed individually once confirmed by the shop owner.
+          </p>
+        </div>
+
+        <dl class="mt-10 space-y-4">
+          {
+            elements.map((item, idx) => (
+              <div
+                class="reveal-pop-3d rounded-[16px] border border-[#C6A15B]/26 bg-[#290910]/55 p-5 sm:p-6 transition-colors duration-300 hover:border-[#E1C68D]/55"
+                style={`--reveal-delay: ${idx * 80}ms`}
+              >
+                <dt class="flex flex-wrap items-baseline justify-between gap-2">
+                  <div class="flex items-baseline gap-2.5">
+                    <span class="text-[12px] font-semibold tabular-nums text-[#C6A15B]">
+                      {item.num}
+                    </span>
+                    <span class="font-display text-[1.45rem] font-medium text-[#FBF5E9]">
+                      {item.title}
+                    </span>
+                  </div>
+                  <span lang="hi" class="font-devanagari text-[15px] text-[#E1C68D]">
+                    {item.devanagari}
+                  </span>
+                </dt>
+                <dd class="mt-2.5 text-[14.5px] leading-[1.65] text-[#F3E8D4]/88">
+                  {item.detail}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <!-- Sticky Macro Ingredients Showcase on Desktop -->
+      <div class="lg:col-span-6 min-w-0 lg:sticky lg:top-[116px]">
+        <div
+          class="bezel-outer-dark"
+          data-parallax-speed="0.035"
+          data-parallax-max="22"
+        >
+          <div class="bezel-inner-dark overflow-hidden rounded-[17px]">
+            <div class="reveal-curtain aspect-[4/3] w-full overflow-hidden">
+              {
+                storyImg && (
+                  <Image
+                    src={storyImg}
+                    alt="Illustrative editorial macro photograph of Kashmiri saffron strands, green cardamom pods, blanched almonds, emerald pistachio slivers, and golden ghee in brass katoris on warm linen"
+                    widths={[480, 720, 1024]}
+                    sizes="(max-width: 1023px) 92vw, 48vw"
+                    format="webp"
+                    quality={82}
+                    loading="lazy"
+                    decoding="async"
+                    class="reveal-curtain-img h-full w-full object-cover object-center"
+                  />
+                )
+              }
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 text-[12px] text-[#F3E8D4]/75">
+          Illustrative editorial still life depicting classic Indian mithai aromatics.
+        </p>
+      </div>
+    </div>
+
+    <OrnamentDivider tone="dark" className="mt-14 lg:mt-20" />
+  </div>
+</section>

@@ -1,0 +1,185 @@
+---
+import type { BusinessInfo } from "@/shared/schemas/siteSchemas";
+import {
+  buildInquiryMailto,
+  getCallableTelHref,
+  getSafeHref,
+} from "@/shared/utils/formatters";
+import { LotusMark } from "@/shared/components/LotusMark";
+import OrnamentDivider from "@/shared/components/OrnamentDivider.astro";
+import JaaliBackdrop from "@/shared/components/JaaliBackdrop.astro";
+
+interface Props {
+  business: BusinessInfo;
+  isPreviewMode: boolean;
+}
+
+const { business, isPreviewMode } = Astro.props;
+const safeMaps = getSafeHref(business.googleMapsUrl);
+const mailHref = getSafeHref(buildInquiryMailto(business.email));
+const telHref = getCallableTelHref(business);
+const year = new Date().getFullYear();
+
+const navLinks = [
+  { label: "Heritage", href: "/#introduction" },
+  { label: "Our Mithai", href: "/#mithai" },
+  { label: "Traditional Farsan", href: "/#farsan" },
+  { label: "The Craft", href: "/#story" },
+  { label: "Collections", href: "/#collections" },
+  { label: "Contact", href: "/#contact" },
+];
+---
+
+<footer
+  aria-label="Site footer"
+  class="dark-surface relative w-full overflow-hidden bg-[#3C1019] pt-14 pb-10 sm:pt-16 text-[#FBF5E9]"
+>
+  <JaaliBackdrop
+    tone="dark"
+    opacityClass="opacity-[0.045]"
+    patternId="jaali-footer"
+    className="absolute inset-0"
+  />
+
+  <!-- Ultra-Faint Rotating Geometric Rangoli Halo (Desktop Only, GPU Transform) -->
+  <div
+    class="pointer-events-none hidden lg:block absolute -right-28 -bottom-28 h-[340px] w-[340px] opacity-[0.07] rangoli-ambient-spin"
+    aria-hidden="true"
+  >
+    <svg viewBox="0 0 200 200" fill="none" class="w-full h-full">
+      <circle cx="100" cy="100" r="92" stroke="#E1C68D" stroke-width="0.9" />
+      <circle cx="100" cy="100" r="72" stroke="#C6A15B" stroke-width="0.8" stroke-dasharray="4 6" />
+      <circle cx="100" cy="100" r="46" stroke="#E1C68D" stroke-width="0.8" />
+      <path d="M100 8 L114 86 L192 100 L114 114 L100 192 L86 114 L8 100 L86 86 Z" stroke="#C6A15B" stroke-width="0.8" />
+      <path d="M35 35 L100 76 L165 35 L124 100 L165 165 L100 124 L35 165 L76 100 Z" stroke="#E1C68D" stroke-width="0.7" />
+    </svg>
+  </div>
+
+  <div class="relative z-[1] mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10 xl:px-12">
+    <OrnamentDivider tone="dark" className="mb-12" />
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12">
+      <!-- Brand Column -->
+      <div class="md:col-span-5 min-w-0">
+        <div class="flex items-center gap-3">
+          <LotusMark className="w-9 h-9 shrink-0" />
+          <div>
+            <p class="font-display text-[1.65rem] font-semibold leading-none text-[#FBF5E9]">
+              {business.name}
+            </p>
+            <p class="mt-1 text-[11px] font-medium uppercase tracking-[0.22em] text-[#E1C68D]">
+              {business.tagline}
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 max-w-[44ch] text-[14px] leading-[1.7] text-[#F3E8D4]/85">
+          {business.catalogueDescription}
+        </p>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="md:col-span-3 min-w-0">
+        <h3 class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#E1C68D] font-body">
+          Explore
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-flex min-h-[36px] items-center text-[14px] text-[#F3E8D4]/90 hover:text-[#E1C68D] transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Direct Inquiry Column -->
+      <div class="md:col-span-4 min-w-0">
+        <h3 class="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#E1C68D] font-body">
+          Shop Details
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-[14px] text-[#F3E8D4]/85">
+          <li>
+            Email:{" "}
+            {
+              mailHref && business.email ? (
+                <a
+                  href={mailHref}
+                  class="text-[#E1C68D] underline decoration-[#C6A15B]/55 underline-offset-4 hover:text-[#FBF5E9] break-all"
+                  data-testid="footer-email-link"
+                >
+                  {business.email}
+                </a>
+              ) : (
+                <span class="text-[#E1C68D]">OWNER VERIFICATION REQUIRED</span>
+              )
+            }
+          </li>
+          <li>
+            Phone:{" "}
+            {
+              telHref ? (
+                <a href={telHref} class="tabular-nums text-[#FBF5E9] hover:text-[#E1C68D]">
+                  {business.telephoneDisplay ?? business.telephone}
+                </a>
+              ) : business.telephoneDisplay ? (
+                <span class="tabular-nums">
+                  {business.telephoneDisplay}{" "}
+                  <span class="text-[12px] text-[#E1C68D]">(Demo Placeholder)</span>
+                </span>
+              ) : (
+                <span class="text-[#E1C68D]">OWNER VERIFICATION REQUIRED</span>
+              )
+            }
+          </li>
+          <li>
+            Address:{" "}
+            {business.address ?? (
+              <span class="text-[#E1C68D]">OWNER VERIFICATION REQUIRED</span>
+            )}
+          </li>
+          {
+            safeMaps && (
+              <li class="pt-1">
+                <a
+                  href={safeMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-[#E1C68D] underline decoration-[#C6A15B]/55 underline-offset-4 hover:text-[#FBF5E9]"
+                >
+                  <span>Open Google Maps Directions</span>
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Sub-Footer -->
+    <div
+      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-[#C6A15B]/25 pt-6 text-[12px] text-[#F3E8D4]/80"
+    >
+      <p>
+        &copy; {year} {business.name}. Catalogue &amp; inquiry website only.
+        {isPreviewMode && (
+          <span class="block sm:inline sm:ml-2 text-[#E1C68D]">
+            Preview build — pending owner content verification.
+          </span>
+        )}
+      </p>
+      <a
+        href="#top"
+        class="inline-flex min-h-[40px] items-center gap-1.5 text-[#E1C68D] hover:text-[#FBF5E9] shrink-0"
+      >
+        <span>Back to top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </div>
+</footer>

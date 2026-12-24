@@ -1,0 +1,16 @@
+{
+  "name": "Mahalakshmi Sweets",
+  "short_name": "Mahalakshmi",
+  "description": "The Art of Traditional Indian Mithai — Digital sweets catalogue & inquiry showcase.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF5E9",
+  "theme_color": "#641B25",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+[
+  {
+    "id": "MS-PREV-001",
+    "slug": "kaju-katli-style",
+    "name": "Kaju Katli Archetype",
+    "nameDevanagari": null,
+    "categoryId": "dry-fruit-sweets",
+    "collectionIds": ["dry-fruit-mithai", "festive-collection"],
+    "shortDescription": "Illustrative preview slot: diamond-cut cashew sweet silhouette with a smooth, delicately sweet finish.",
+    "fullDescription": "This preview record demonstrates the product detail layout and typography for a dry-fruit diamond mithai. Actual product availability, recipe details, ingredients, garnish, and counter pricing for Mahalakshmi Sweets remain OWNER VERIFICATION REQUIRED before live publication.",
+    "tasteProfile": {
+      "summary": "Illustrative note: delicately nutty with restrained sweetness (pending confirmation)",
+      "tags": ["Nutty", "Mildly Sweet"],
+      "sweetnessLevel": null
+    },
+    "texture": {
+      "primary": "Smooth & Velvety",
+      "tags": ["Smooth", "Fine-cut"],
+      "description": "Illustrative texture guide — confirm exact shop finish and firmness."
+    },
+    "ingredients": {
+      "main": [],
+      "verified": false,
+      "note": "OWNER VERIFICATION REQUIRED — Ingredients and silver-leaf usage are not published until confirmed by Mahalakshmi Sweets."
+    },
+    "dietaryAndAllergens": {
+      "isVegetarian": null,
+      "containsNuts": null,
+      "containsDairy": null,
+      "containsGluten": null,
+      "containsSugarFreeOption": null,
+      "allergenNote": "OWNER VERIFICATION REQUIRED — Please confirm nut, dairy, and dietary specifics directly with the shop."
+    },
+    "media": {
+      "assetKey": "kaju-katli-style",
+      "alt": "Illustrative studio photograph of diamond-cut pale ivory cashew sweets on matte cream stoneware in warm daylight",
+      "mediaOrigin": "illustrative_editorial"
+    },
+    "pricing": {
+      "currency": "INR",
+      "displayNote": "Reference price format preview — OWNER VERIFICATION REQUIRED",
+      "variants": [
+        { "unitLabel": "250 g", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "500 g", "amount": null, "isDefaultDisplay": true, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "1 kg", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" }
+      ]
+    },
+    "availability": {
+      "status": "unverified",
+      "seasonOrLeadTime": null
+    },
+    "specialInfo": {
+      "isSignatureHighlight": true,
+      "isFestiveSpecial": true,
+      "shelfLife": null,
+      "storageAdvice": null,
+      "servingSuggestion": null,
+      "advanceOrderNote": null
+    },
+    "sortOrder": 1,
+    "lastVerifiedAt": null,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "MS-PREV-002",
+    "slug": "motichoor-laddu-style",
+    "name": "Motichoor Laddu Archetype",
+    "nameDevanagari": null,
+    "categoryId": "laddu-collection",
+    "collectionIds": ["festive-collection", "traditional-favourites"],
+    "shortDescription": "Illustrative preview slot: fine-pearled amber festive laddu with a soft, gently glistening texture.",
+    "fullDescription": "This preview record demonstrates how Mahalakshmi Sweets will present fine-pearled laddu entries once confirmed. Availability, flavouring, garnish, shelf life, and per-piece or weight pricing remain OWNER VERIFICATION REQUIRED.",
+    "tasteProfile": {
+      "summary": "Illustrative note: warm aromatic sweetness (pending confirmation)",
+      "tags": ["Aromatic", "Festive"],
+      "sweetnessLevel": null
+    },
+    "texture": {
+      "primary": "Soft & Fine-Pearled",
+      "tags": ["Soft", "Granular"],
+      "description": "Illustrative texture guide — confirm exact shop laddu richness and pearl grain."
+    },
+    "ingredients": {
+      "main": [],
+      "verified": false,
+      "note": "OWNER VERIFICATION REQUIRED — Recipe ingredients and ghee/oil details await owner confirmation."
+    },
+    "dietaryAndAllergens": {
+      "isVegetarian": null,
+      "containsNuts": null,
+      "containsDairy": null,
+      "containsGluten": null,
+      "containsSugarFreeOption": null,
+      "allergenNote": "OWNER VERIFICATION REQUIRED — Confirm nuts, dairy, and colouring details directly with the shop."
+    },
+    "media": {
+      "assetKey": "motichoor-laddu-style",
+      "alt": "Illustrative studio photograph of saffron-amber fine-pearled laddus with pistachio slivers inside a hammered brass bowl",
+      "mediaOrigin": "illustrative_editorial"
+    },
+    "pricing": {
+      "currency": "INR",
+      "displayNote": "Reference price format preview — OWNER VERIFICATION REQUIRED",
+      "variants": [
+        { "unitLabel": "Per Piece", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "500 g", "amount": null, "isDefaultDisplay": true, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "1 kg", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" }
+      ]
+    },
+    "availability": {
+      "status": "unverified",
+      "seasonOrLeadTime": null
+    },
+    "specialInfo": {
+      "isSignatureHighlight": true,
+      "isFestiveSpecial": true,
+      "shelfLife": null,
+      "storageAdvice": null,
+      "servingSuggestion": null,
+      "advanceOrderNote": null
+    },
+    "sortOrder": 2,
+    "lastVerifiedAt": null,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "MS-PREV-003",
+    "slug": "gulab-jamun-style",
+    "name": "Gulab Jamun Archetype",
+    "nameDevanagari": null,
+    "categoryId": "traditional-mithai",
+    "collectionIds": ["traditional-favourites"],
+    "shortDescription": "Illustrative preview slot: golden-mahogany milk dumplings presented in delicate amber syrup.",
+    "fullDescription": "This preview entry illustrates how syrupy classic sweets look across catalogue cards and dedicated detail pages. Actual shop inclusion, serving format (by piece or weight), ingredients, and prices remain OWNER VERIFICATION REQUIRED.",
+    "tasteProfile": {
+      "summary": "Illustrative note: rich caramel-sweet syrup finish (pending confirmation)",
+      "tags": ["Syrupy", "Warm Sweet"],
+      "sweetnessLevel": null
+    },
+    "texture": {
+      "primary": "Soft & Syrup-Soaked",
+      "tags": ["Soft", "Plush"],
+      "description": "Illustrative texture guide — confirm serving temperature and syrup style."
+    },
+    "ingredients": {
+      "main": [],
+      "verified": false,
+      "note": "OWNER VERIFICATION REQUIRED — Ingredient details published only after owner confirmation."
+    },
+    "dietaryAndAllergens": {
+      "isVegetarian": null,
+      "containsNuts": null,
+      "containsDairy": null,
+      "containsGluten": null,
+      "containsSugarFreeOption": null,
+      "allergenNote": "OWNER VERIFICATION REQUIRED — Confirm dairy and flour/gluten details with the shop."
+    },
+    "media": {
+      "assetKey": "gulab-jamun-style",
+      "alt": "Illustrative studio photograph of three glistening golden-mahogany milk dumplings in amber syrup inside a dark peacock-green ceramic bowl",
+      "mediaOrigin": "illustrative_editorial"
+    },
+    "pricing": {
+      "currency": "INR",
+      "displayNote": "Reference price format preview — OWNER VERIFICATION REQUIRED",
+      "variants": [
+        { "unitLabel": "Per Piece", "amount": null, "isDefaultDisplay": true, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "500 g", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "1 kg", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" }
+      ]
+    },
+    "availability": {
+      "status": "unverified",
+      "seasonOrLeadTime": null
+    },
+    "specialInfo": {
+      "isSignatureHighlight": false,
+      "isFestiveSpecial": false,
+      "shelfLife": null,
+      "storageAdvice": null,
+      "servingSuggestion": null,
+      "advanceOrderNote": null
+    },
+    "sortOrder": 3,
+    "lastVerifiedAt": null,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "MS-PREV-004",
+    "slug": "rasmalai-style",
+    "name": "Rasmalai Archetype",
+    "nameDevanagari": null,
+    "categoryId": "bengali-sweets",
+    "collectionIds": ["milk-and-chhena"],
+    "shortDescription": "Illustrative preview slot: chilled ivory milk discs resting in saffron-tinted thickened milk.",
+    "fullDescription": "This preview entry showcases the Bengali/chilled sweet presentation layout inside The Indian Mithai Mahal. Exact availability, chilled packaging options, ingredients, and unit rates at Mahalakshmi Sweets are OWNER VERIFICATION REQUIRED.",
+    "tasteProfile": {
+      "summary": "Illustrative note: delicate creamy sweetness (pending confirmation)",
+      "tags": ["Creamy", "Delicate"],
+      "sweetnessLevel": null
+    },
+    "texture": {
+      "primary": "Spongy & Creamy",
+      "tags": ["Soft", "Silky"],
+      "description": "Illustrative texture guide — confirm chhena softness and milk consistency."
+    },
+    "ingredients": {
+      "main": [],
+      "verified": false,
+      "note": "OWNER VERIFICATION REQUIRED — Saffron, nut garnish, and dairy details await shop verification."
+    },
+    "dietaryAndAllergens": {
+      "isVegetarian": null,
+      "containsNuts": null,
+      "containsDairy": null,
+      "containsGluten": null,
+      "containsSugarFreeOption": null,
+      "allergenNote": "OWNER VERIFICATION REQUIRED — Confirm dairy and tree-nut garnishes directly with the shop."
+    },
+    "media": {
+      "assetKey": "rasmalai-style",
+      "alt": "Illustrative studio photograph of soft ivory flattened milk discs in pale saffron milk inside a brushed brass bowl with pistachio slivers",
+      "mediaOrigin": "illustrative_editorial"
+    },
+    "pricing": {
+      "currency": "INR",
+      "displayNote": "Reference price format preview — OWNER VERIFICATION REQUIRED",
+      "variants": [
+        { "unitLabel": "Per Piece", "amount": null, "isDefaultDisplay": true, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "Per Cup / Box", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" }
+      ]
+    },
+    "availability": {
+      "status": "unverified",
+      "seasonOrLeadTime": null
+    },
+    "specialInfo": {
+      "isSignatureHighlight": false,
+      "isFestiveSpecial": false,
+      "shelfLife": null,
+      "storageAdvice": null,
+      "servingSuggestion": null,
+      "advanceOrderNote": null
+    },
+    "sortOrder": 4,
+    "lastVerifiedAt": null,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "MS-PREV-005",
+    "slug": "kesar-peda-style",
+    "name": "Kesar Peda Archetype",
+    "nameDevanagari": null,
+    "categoryId": "milk-sweets",
+    "collectionIds": ["milk-and-chhena", "festive-collection"],
+    "shortDescription": "Illustrative preview slot: hand-pressed saffron-gold milk rounds with delicate stamped detailing.",
+    "fullDescription": "This preview record models how milk-based pedas display alongside dry fruit and Bengali entries. Shop-confirmed recipe notes, milk source, saffron/flavouring verification, and actual rates remain OWNER VERIFICATION REQUIRED.",
+    "tasteProfile": {
+      "summary": "Illustrative note: milky warmth with gentle spice (pending confirmation)",
+      "tags": ["Milky", "Classic"],
+      "sweetnessLevel": null
+    },
+    "texture": {
+      "primary": "Dense & Melt-Soft",
+      "tags": ["Smooth", "Tender"],
+      "description": "Illustrative texture guide — confirm exact shop peda density."
+    },
+    "ingredients": {
+      "main": [],
+      "verified": false,
+      "note": "OWNER VERIFICATION REQUIRED — Ingredient list awaits owner confirmation."
+    },
+    "dietaryAndAllergens": {
+      "isVegetarian": null,
+      "containsNuts": null,
+      "containsDairy": null,
+      "containsGluten": null,
+      "containsSugarFreeOption": null,
+      "allergenNote": "OWNER VERIFICATION REQUIRED — Confirm dairy and nut garnish specifics with the shop."
+    },
+    "media": {
+      "assetKey": "kesar-peda-style",
+      "alt": "Illustrative studio photograph of five pale saffron-gold pressed milk pedas arranged on a matte ivory porcelain dish",
+      "mediaOrigin": "illustrative_editorial"
+    },
+    "pricing": {
+      "currency": "INR",
+      "displayNote": "Reference price format preview — OWNER VERIFICATION REQUIRED",
+      "variants": [
+        { "unitLabel": "250 g", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "500 g", "amount": null, "isDefaultDisplay": true, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "1 kg", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" }
+      ]
+    },
+    "availability": {
+      "status": "unverified",
+      "seasonOrLeadTime": null
+    },
+    "specialInfo": {
+      "isSignatureHighlight": false,
+      "isFestiveSpecial": true,
+      "shelfLife": null,
+      "storageAdvice": null,
+      "servingSuggestion": null,
+      "advanceOrderNote": null
+    },
+    "sortOrder": 5,
+    "lastVerifiedAt": null,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "MS-PREV-006",
+    "slug": "besan-laddu-style",
+    "name": "Besan Laddu Archetype",
+    "nameDevanagari": null,
+    "categoryId": "laddu-collection",
+    "collectionIds": ["traditional-favourites"],
+    "shortDescription": "Illustrative preview slot: roasted golden-ochre flour laddus with fine tactile crumb texture.",
+    "fullDescription": "This preview record illustrates the roasted-flour sweet category across catalogue cards and detail dossiers. Confirm whether this sweet is sold by Mahalakshmi Sweets along with verified ingredients, storage guidance, and pricing (`OWNER VERIFICATION REQUIRED`).",
+    "tasteProfile": {
+      "summary": "Illustrative note: toasted warmth and balanced sweetness (pending confirmation)",
+      "tags": ["Roasted", "Comforting"],
+      "sweetnessLevel": null
+    },
+    "texture": {
+      "primary": "Fine-Crumb & Rich",
+      "tags": ["Crumbly", "Melt-in-mouth"],
+      "description": "Illustrative texture guide — confirm fine vs coarse gram-flour roast."
+    },
+    "ingredients": {
+      "main": [],
+      "verified": false,
+      "note": "OWNER VERIFICATION REQUIRED — Flour, ghee/oil, and seed garnishes await confirmation."
+    },
+    "dietaryAndAllergens": {
+      "isVegetarian": null,
+      "containsNuts": null,
+      "containsDairy": null,
+      "containsGluten": null,
+      "containsSugarFreeOption": null,
+      "allergenNote": "OWNER VERIFICATION REQUIRED — Confirm nuts, seeds, and dairy directly with the shop."
+    },
+    "media": {
+      "assetKey": "besan-laddu-style",
+      "alt": "Illustrative studio photograph of five golden-ochre roasted besan laddus with toasted melon seeds on a dark teak and brass platter",
+      "mediaOrigin": "illustrative_editorial"
+    },
+    "pricing": {
+      "currency": "INR",
+      "displayNote": "Reference price format preview — OWNER VERIFICATION REQUIRED",
+      "variants": [
+        { "unitLabel": "250 g", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "500 g", "amount": null, "isDefaultDisplay": true, "notes": "Pending owner rate confirmation" },
+        { "unitLabel": "1 kg", "amount": null, "isDefaultDisplay": false, "notes": "Pending owner rate confirmation" }
+      ]
+    },
+    "availability": {
+      "status": "unverified",
+      "seasonOrLeadTime": null
+    },
+    "specialInfo": {
+      "isSignatureHighlight": false,
+      "isFestiveSpecial": false,
+      "shelfLife": null,
+      "storageAdvice": null,
+      "servingSuggestion": null,
+      "advanceOrderNote": null
+    },
+    "sortOrder": 6,
+    "lastVerifiedAt": null,
+    "verificationStatus": "owner_verification_required"
+  }
+]

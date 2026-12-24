@@ -1,0 +1,42 @@
+[
+  {
+    "id": "festive-collection",
+    "title": "Festive Collection",
+    "subtitle": "Preview · Pending Verification",
+    "description": "A configurable pavilion for celebrations, family visits, and seasonal gifting assortments once confirmed by the shop owner.",
+    "targetCategoryId": "festive-specialities",
+    "assetKey": "motichoor-laddu-style",
+    "sortOrder": 1,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "traditional-favourites",
+    "title": "Traditional Favourites",
+    "subtitle": "Preview · Pending Verification",
+    "description": "An owner-controlled showcase for everyday counter classics, shaped around confirmed availability and recipes.",
+    "targetCategoryId": "traditional-mithai",
+    "assetKey": "gulab-jamun-style",
+    "sortOrder": 2,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "dry-fruit-mithai",
+    "title": "Premium Dry Fruit Sweets",
+    "subtitle": "Preview · Pending Verification",
+    "description": "Dedicated display slot for nut-forward confections and refined box presentations once verified on the menu.",
+    "targetCategoryId": "dry-fruit-sweets",
+    "assetKey": "kaju-katli-style",
+    "sortOrder": 3,
+    "verificationStatus": "owner_verification_required"
+  },
+  {
+    "id": "milk-and-chhena",
+    "title": "Milk & Chilled Delicacies",
+    "subtitle": "Preview · Pending Verification",
+    "description": "A serene gallery slot for milk-based pedas and chilled syrupy sweets, updated straight from the shop's seasonal menu.",
+    "targetCategoryId": "milk-sweets",
+    "assetKey": "rasmalai-style",
+    "sortOrder": 4,
+    "verificationStatus": "owner_verification_required"
+  }
+]

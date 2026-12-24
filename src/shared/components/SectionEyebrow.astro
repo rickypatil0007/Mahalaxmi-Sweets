@@ -1,0 +1,54 @@
+---
+interface Props {
+  label: string;
+  devanagari?: string;
+  tone?: "light" | "cream" | "dark";
+  align?: "left" | "center";
+  className?: string;
+}
+
+const {
+  label,
+  devanagari,
+  tone = "light",
+  align = "left",
+  className = "",
+} = Astro.props;
+
+const textColor =
+  tone === "dark"
+    ? "text-[#E1C68D]"
+    : tone === "cream"
+      ? "text-[#74551A]"
+      : "text-[#805F1E]";
+const lineColor = tone === "dark" ? "bg-[#C6A15B]/65" : "bg-[#C6A15B]/75";
+const justify = align === "center" ? "justify-center" : "justify-start";
+---
+
+<div class={`flex items-center gap-3 flex-wrap ${justify} ${className}`}>
+  <span class={`w-7 h-px shrink-0 ${lineColor}`} aria-hidden="true"></span>
+  <span
+    class={`text-[12px] font-semibold uppercase tracking-[0.18em] leading-tight ${textColor}`}
+  >
+    {label}
+  </span>
+  {
+    devanagari && (
+      <span class={`text-[12px] opacity-60 ${textColor}`} aria-hidden="true">
+        ·
+      </span>
+    )
+  }
+  {
+    devanagari && (
+      <span lang="hi" class={`font-devanagari text-[15px] leading-snug ${textColor}`}>
+        {devanagari}
+      </span>
+    )
+  }
+  {
+    align === "center" && (
+      <span class={`w-7 h-px shrink-0 ${lineColor}`} aria-hidden="true"></span>
+    )
+  }
+</div>
