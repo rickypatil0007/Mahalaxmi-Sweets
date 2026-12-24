@@ -13,7 +13,6 @@ const isHome = currentPath === "/";
 const prefix = isHome ? "" : "/";
 
 const navItems = [
-  { label: "Heritage", href: `${prefix}#introduction`, section: "introduction" },
   { label: "Our Mithai", href: `${prefix}#mithai`, section: "mithai" },
   { label: "Farsan", href: `${prefix}#farsan`, section: "farsan" },
   { label: "The Craft", href: `${prefix}#story`, section: "story" },
@@ -54,7 +53,9 @@ const navItems = [
     <!-- Desktop Navigation -->
     <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-5 xl:gap-8">
       {
-        navItems.slice(0, 5).map((item) => (
+        navItems
+          .filter((item) => item.section !== "contact")
+          .map((item) => (
           <a
             href={item.href}
             data-nav-section={item.section}

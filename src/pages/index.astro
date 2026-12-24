@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroSection from "@/modules/brand/components/HeroSection.astro";
-import BrandIntroSection from "@/modules/brand/components/BrandIntroSection.astro";
 import HeritageMandalaSection from "@/modules/brand/components/HeritageMandalaSection.astro";
 import FarsanSection from "@/modules/brand/components/FarsanSection.astro";
 import VisualStorySection from "@/modules/brand/components/VisualStorySection.astro";
@@ -34,19 +33,11 @@ const isPreviewMode = isPreviewCatalogueEnabled();
   <!-- SECTION 2: Cinematic Mughal Arch Hero -->
   <HeroSection business={business} />
 
-  <!-- SECTION 3: Brand Introduction Chamber -->
-  <BrandIntroSection
-    business={business}
-    categoryCount={categories.length}
-    productCount={products.length}
-    collectionCount={collections.length}
-  />
-
-  <!-- SECTION 4: Discover Our Mithai (Interactive Catalogue + Quick View) -->
+  <!-- SECTION 3: Discover Our Mithai (Direct to Collection!) -->
   <section
     id="mithai"
     aria-labelledby="mithai-heading"
-    class="relative w-full bg-[#FBF5E9] py-16 sm:py-20 lg:py-28"
+    class="relative w-full bg-[#FBF5E9] border-t border-[#C6A15B]/25 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28"
   >
     <div class="mx-auto w-full max-w-[1380px] 2xl:max-w-[1520px] px-4 sm:px-6 lg:px-10 xl:px-12">
       <div class="reveal-chamber max-w-[66ch] mb-8 lg:mb-10">
